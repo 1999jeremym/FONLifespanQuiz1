@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lifespan Quiz 1 – Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html[data-theme="light"] {
+      --bg: #FAF7F2; --surface: #FFFFFF; --text: #1A1A1A; --text-secondary: #6B6B6B;
+      --border: #E8E0D6; --shadow: 0 2px 12px rgba(0,0,0,0.06);
+      --exp-ok-bg: #E8F5E9; --exp-ok-text: #1B5E20; --exp-no-bg: #FFEBEE; --exp-no-text: #B71C1C;
+      --review-bg: #F5F2ED;
+    }
+    html[data-theme="dark"] {
+      --bg: #141210; --surface: #1E1C19; --text: #F0EDE8; --text-secondary: #9A9590;
+      --border: #2E2B27; --shadow: 0 2px 12px rgba(0,0,0,0.3);
+      --exp-ok-bg: #1B3A1F; --exp-ok-text: #A5D6A7; --exp-no-bg: #3E1A1A; --exp-no-text: #EF9A9A;
+      --review-bg: #252320;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #root { min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; transition: background 0.3s, color 0.3s; }
+    button { cursor: pointer; border: none; font-family: 'Outfit', sans-serif; background: none; }
+    button:disabled { cursor: default; }
+    code { background: var(--border); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <script type="text/babel">
+const{useState,useEffect,useRef}=React;
+
+const TOPICS=[
+// ══════════════════════════════════════════════════════════
+// TOPIC 1 — Growth & Development Practice Quiz (41 Qs)
+// ══════════════════════════════════════════════════════════
+{id:"growthdev",title:"Growth & Development",subtitle:"Conception to Adolescence — Milestones, Erikson & Piaget",icon:"🌱",color:"#2E7D32",accentLight:"#C8E6C9",
+notes:[
+{heading:"Prenatal Development",
+summary:[
+"Human development begins at conception when genetic material from both parents fuses to form a zygote.",
+"The correct order of prenatal development: Germinal → Embryonic → Foetal.",
+"Implantation occurs in the uterus — the fertilised egg (blastocyst) embeds itself into the uterine wall.",
+"The placenta forms during early pregnancy and acts as a life-support system, providing oxygen and nutrients to the foetus.",
+"By 8 weeks gestation, the embryo is recognisable as human.",
+"Fetal heart rate is detectable on ultrasound from approximately 6 weeks gestation.",
+"Fetal viability is now considered at 23 weeks, with 50–70% survival at 24–25 weeks.",
+"By 34 weeks, brain formation is complete; the foetus can feel pain and recognise the mother's voice.",
+"Teratogens (e.g. smoking, alcohol, drugs, radiation, viruses) can cause abnormal fetal development.",
+"Prenatal vitamins primarily support foetal development (folic acid prevents neural tube defects, iron prevents anaemia)."
+],
+detailed:[
+"Human development begins at conception when genetic material from both parents fuses to form a zygote. Genes are segments of DNA that carry information and instructions that determine what an organism is going to look like and how it will function.",
+"The correct order of prenatal development: Germinal → Embryonic → Foetal. The germinal period (weeks 1–2) involves cell division and implantation. The embryonic period (weeks 3–8) is when major organs and systems form. The foetal period (week 9 to birth) involves growth and maturation.",
+"Implantation occurs in the uterus — the fertilised egg (blastocyst) embeds itself into the uterine wall. Ectopic pregnancies occur when implantation happens outside the uterus (e.g. fallopian tubes).",
+"The placenta forms during early pregnancy (complete by end of 1st trimester/12 weeks). It is a mass of tissue attached to the uterine wall that acts as a life-support system for the fetus, connecting its circulatory system with the mother via the umbilical cord. Primary function: providing oxygen and nutrients.",
+"By 8 weeks gestation the embryo is considered 'recognisable as human' — all major organs have begun forming.",
+"Fetal heart rate can be detected by transvaginal ultrasound from approximately 6 weeks gestation. Nuchal translucency scan is performed at 12–13 weeks to screen for chromosomal abnormalities.",
+"Fetal viability: 23 weeks is now considered viable (20–35% survival). 50–70% survival at 24–25 weeks. Up to 90% survival beyond 26 weeks. However, babies born before 29 weeks face significant risk of impairment.",
+"By 34 weeks the process of brain formation is complete. The foetus can feel pain, distinguish speech sounds, recognise the mother's voice, and respond to noise from about 25 weeks.",
+"Teratogens are drugs, chemicals, or infections that can cause abnormal fetal development. Key maternal risk factors include: smoking, alcohol and drug use, poor nutrition, maternal age, anxiety, infections, and disease.",
+"Prenatal vitamins primarily support foetal development — folic acid is critical for neural tube development, iron prevents anaemia. Health issues during pregnancy include: anaemia, gestational diabetes, hyperemesis gravidarum, placenta previa, and ectopic pregnancy."
+]},
+{heading:"Newborn Assessment & Screening",
+summary:[
+"APGAR score: rapid assessment at 1 and 5 minutes after birth evaluating Appearance, Pulse, Grimace, Activity, and Respiration.",
+"Scores 7–10 = adapting well; 4–6 = moderate difficulty; 0–3 = immediate resuscitation needed.",
+"Guthrie test (heel prick): performed after 48 hours of age. Screens for 28+ rare metabolic, endocrine and genetic conditions.",
+"Newborn hearing screening should be performed at 4 weeks of age (NZ guideline).",
+"Posterior fontanelle closes by 1–2 months; anterior fontanelle closes between 7–19 months.",
+"Core birth checks include: APGAR, anthropometric measurements, musculoskeletal assessment, cardiovascular, and eyes."
+],
+detailed:[
+"APGAR score: A rapid, structured assessment performed at 1 minute and 5 minutes after birth. Evaluates five key signs: Appearance (colour), Pulse (heart rate), Grimace (reflex irritability), Activity (muscle tone), and Respiration (breathing effort). Each scored 0–2, max total = 10.",
+"APGAR scores: 7–10 = infant adapting well, routine care sufficient. 4–6 = moderate difficulty transitioning, may need interventions (airway positioning, stimulation, oxygen). 0–3 = severely compromised, immediate resuscitation required with urgent escalation to neonatal team.",
+"Guthrie test (heel prick blood sample): collected as soon as possible after 48 hours of age. Screens for 28+ rare but serious conditions including amino acid disorders (e.g. PKU), fatty acid oxidation disorders, congenital hypothyroidism, cystic fibrosis, galactosaemia, biotinidase deficiency, and SCID.",
+"Newborn hearing screening: first 6 months of life are critical for learning communication. Lack of exposure due to hearing loss will affect communication, language, and educational/career achievements. In NZ, screening should be performed at 4 weeks of age.",
+"Fontanelles are soft, membrane-covered spaces where skull sutures meet. They allow skull flexibility during birth and room for brain growth. Posterior fontanelle (back of head) closes by 1–2 months. Anterior fontanelle (top of head) closes between 7–19 months. A sunken fontanelle may indicate dehydration; a bulging fontanelle may indicate increased intracranial pressure.",
+"Well Child/Tamariki Ora Schedule: 13-step schedule of free wellness checks from birth through to the B4 School Check at 4 years. Core birth checks include APGAR, anthropometric measurements (head circumference, length, weight), musculoskeletal assessment (hips, spine, clavicles), cardiovascular system, and eyes. Vitamin K is given intramuscularly."
+]},
+{heading:"Erikson's Psychosocial Stages",
+summary:[
+"Erikson identified 8 stages of psychosocial development across the lifespan.",
+"Infancy (birth–18 months): Trust vs Mistrust — relies on caregivers meeting basic needs.",
+"Early childhood (1–3 years): Autonomy vs Shame and Doubt — developing independence.",
+"Preschool (3–5 years): Initiative vs Guilt — asserting power, exploring, asking questions.",
+"School age (5–11 years): Industry vs Inferiority — building competence and learning skills.",
+"Adolescence (12–18 years): Identity vs Role Confusion — developing personal identity.",
+"Young adulthood (18–40): Intimacy vs Isolation. Middle adulthood (40–65): Generativity vs Stagnation. Late adulthood (65+): Integrity vs Despair."
+],
+detailed:[
+"Erik Erikson proposed 8 stages of psychosocial development. Each stage presents a psychosocial conflict that must be resolved to allow healthy progression to the next phase.",
+"Trust vs Mistrust (Infancy, birth–18 months): Baby needs to determine whether to trust or mistrust the world. Trust is built through consistent, loving care from parents/caregivers. If needs are consistently met, the infant develops a sense of trust in the world as safe and predictable.",
+"Autonomy vs Shame and Doubt (Early childhood, 1–3 years): Child develops a sense of personal control and independence. Success leads to autonomy; failure leads to feelings of shame and doubt about their abilities.",
+"Initiative vs Guilt (Preschool, 3–5 years): Children begin to assert power and control over their environment. They develop initiative through planning activities, creating games, and asking many questions. Children with strong initiative often don't yet link actions with consequences, while those developing guilt become more cautious.",
+"Industry vs Inferiority (School age, 5–11 years): Children feel confident and proud when learning new skills and being recognised for efforts. This stage is sociocentric — children understand others have their own thoughts and perspectives. If they experience constant criticism or failure, they may feel inferior or 'not good enough'.",
+"Identity vs Role Confusion (Adolescence, 12–18 years): The most unstable and challenging stage for personal identity development. Teens explore who they are, their values, beliefs, and goals. Failure to establish stable identity leads to role confusion.",
+"Young adulthood (18–40): Intimacy vs Isolation — forming intimate relationships. Middle adulthood (40–65): Generativity vs Stagnation — contributing to society. Late adulthood (65+): Integrity vs Despair — reflecting on life with satisfaction or regret."
+]},
+{heading:"Piaget's Cognitive Development",
+summary:[
+"Piaget identified 4 stages of cognitive development.",
+"Sensorimotor (0–2 years): learning through senses and motor actions. Object permanence develops.",
+"Preoperational (2–7 years): language and symbolic thinking emerge. Egocentrism is evident.",
+"Concrete Operational (7–11 years): logical thinking about concrete objects. Understands reversibility and conservation.",
+"Formal Operational (11+ years): abstract reasoning, hypothetical thinking, and scientific reasoning develop."
+],
+detailed:[
+"Jean Piaget's Theory of Cognitive Development focuses on language, scientific reasoning, memory, and moral development. He proposed 4 stages through which children reorganise their thinking to bring it closer to reality.",
+"Sensorimotor stage (0–2 years): Infants learn through their senses and motor actions. Object permanence develops — understanding that objects continue to exist even when not visible. Separation anxiety also develops during this stage.",
+"Preoperational stage (2–7 years): The child begins to use language and think symbolically. Key characteristics include egocentrism (inability to see situations from another's point of view), transductive reasoning (if two unrelated events happen together, one caused the other), and centration (focusing on one aspect at a time — e.g. judging size by height OR width, not both). Children in this stage cannot solve problems in their minds and cannot classify objects using various aspects.",
+"Concrete Operational stage (7–11 years): Children can think logically about concrete objects and situations. They understand reversibility (actions can be undone) and conservation (a narrow tall glass has the same amount of liquid as a wide short glass). They comprehend simple abstract concepts but thinking is usually concrete and literal. They can follow multi-step directions and solve simple math problems.",
+"Formal Operational stage (11 years to adulthood): Individuals demonstrate the ability to think abstractly, reason logically, and draw conclusions. They can engage in hypothetical thinking and scientific reasoning. Abstract reasoning and problem-solving are most developed in adolescents and adults."
+]},
+{heading:"Motor, Language & Social Development",
+summary:[
+"Walking independently typically begins at 12–15 months (review if not walking by 18 months).",
+"Sits unsupported around 6–7 months. Crawls at 8–12 months.",
+"First words appear around 12 months. Simple 2–3 word sentences by 2 years.",
+"Social smile appears at approximately 6 weeks. Spontaneous smiling at 1–2 months.",
+"Infants and toddlers initially socialise through parallel play.",
+"Preschoolers (3–5 years) enjoy make-believe/imaginative play.",
+"By 7 years, children can typically ride a 2-wheel bicycle.",
+"Pincer grip emerges at 9–10 months. Tower of 3 cubes at ~15 months.",
+"Gross motor skills include hopping, jumping, running. Fine motor skills include using scissors, drawing, using cutlery."
+],
+detailed:[
+"Gross motor milestones: Stands alone by 12 months. Walking 12–15 months (review if not by 18 months). Walks backwards and up steps by 18–24 months. Throws and kicks a ball at 18–24 months. Jumps in place around 24 months. Rides a tricycle and briefly stands on one foot at 36 months. Hops on one foot at 4 years. Rides a 2-wheel bicycle typically by age 7.",
+"Fine motor milestones: Pincer grip emerges at 9–10 months. Tower of 3 cubes around 15 months. Scribbles by 15–18 months. Can use spoon and drink from a cup by 24 months. Copies a circle by 36 months. At 4 years, draws a person with 2–4 body parts (cognitive development). Uses fork and spoon (toddler fine motor skill).",
+"Language development: Social smile appears at approximately 6 weeks. Cooing at 2–3 months. Monosyllabic babbling at 4–6 months. Links syllables together at 6–8 months. First words at 12 months. Uses 2–3 words at 12–15 months. Several single words by 15–18 months. Simple 2–3 word sentences by 2 years. At 4 years: uses 'he' and 'she' correctly, sings songs. At 5 years: uses future tense, says first and last name, tells stories.",
+"Social/play development: Infants and toddlers initially socialise through parallel play (playing alongside but not with each other). Preschoolers (3–5) enjoy make-believe/imaginative play. At 4 years: cooperative play, prefers playing with others, struggles to distinguish real from pretend. At 5 years: wants to please friends, more likely to agree with rules, can tell real vs pretend.",
+"Stranger anxiety develops at 8–12 months (shy or anxious with strangers). Gender identification begins around 2.5 years. Children begin to dress independently around age 5. Children understand taking turns from about age 4 (preschool cooperative play)."
+]},
+{heading:"Middle Childhood (6–12 years)",
+summary:[
+"Growth is slow: approximately 5–6 cm and 3.5 kg per year during 6–8 years.",
+"Children lose baby teeth and grow adult teeth during 6–8 years.",
+"Reaction time improves — a 14-year-old is twice as fast as a 6-year-old.",
+"6–8 year olds process complex ideas (pregnancy, addition/subtraction) and follow rules.",
+"9–12 year olds look to peers and media for information and advice.",
+"Sociocentric thinking — understanding others have their own thoughts and perspectives.",
+"Conflict is less common in middle childhood due to improved social skills.",
+"Children compare themselves to others through observation and make mostly positive judgements.",
+"9–12 year olds highly value privacy and push for greater independence.",
+"Moral development: Age 6 = distributive justice (equal sharing). Age 7 = considering different needs. Age 8 = reasoning about merit/effort."
+],
+detailed:[
+"Physical development (6–8 years): Growth is slow, approximately 5–6 cm height gain and 3.5 kg weight gain per year. Children grow longer legs relative to total height. Increased muscle tone and strength. Lose baby teeth and grow adult teeth (permanent tooth eruption typically 6–8 years). Coordination and refinement of running, jumping, hopping, and ball skills.",
+"Physical development (9–12 years): Onset of puberty begins. Visible physical changes: skin becomes oilier, sweating increases, may develop acne and body odour. Hair growth on face, underarms, chest, and pubis in males. Body proportions shift — females: widening hips and early breast development; males: broadening shoulders. Joints may ache due to rapid growth. Hormone production stimulated by the pituitary gland.",
+"Cognitive development (6–8 years): Developing self-control, understanding social expectations. Can follow rules and recognise appropriate behaviour. Growing individuality and independent thinking. Begin to develop as individuals, forming their own opinions. Process more complex ideas such as pregnancy, addition and subtraction.",
+"Cognitive development (9–12 years): Increasing influence of peers and media — begin to look to peers and media for information and advice. Growth in abstract thinking and social awareness. Take on increased responsibility. However, 6–8 year olds do NOT yet look to peers for advice — that begins at 9–12.",
+"Social development: Friendships shift from convenience-based (proximity) to selectivity (common interests). Conflict is less common due to improved social skills. Children make judgements about others — surprisingly mostly positive. Developing positive peer relationships becomes very important. Sociocentric = understanding that others have their own thoughts and perspectives (not just their own).",
+"Motor skills: Improved balance, agility, and reaction time. Steady improvements — a 14-year-old is twice as fast as a 6-year-old in reaction time. 6–8 year olds use small and large motor skills in sports and games.",
+"Moral development: Age 6: think in terms of distributive justice (things should be shared equally). Age 7: consider that people have different needs and starting points. Age 8: can reason that some people should have more because they worked harder. 9–12 year olds shift from 'what's in it for me' to 'what will others think' — motivated by social approval."
+]}
+],
+flashcards:[
+{front:"What are the 8 stages of Erikson's psychosocial development?",back:"1. Trust vs Mistrust (Infancy)\n2. Autonomy vs Shame/Doubt (Early childhood)\n3. Initiative vs Guilt (Preschool, 3–5)\n4. Industry vs Inferiority (School age, 5–11)\n5. Identity vs Role Confusion (Adolescence, 12–18)\n6. Intimacy vs Isolation (Young adult, 18–40)\n7. Generativity vs Stagnation (Middle adult, 40–65)\n8. Integrity vs Despair (Late adult, 65+)"},
+{front:"What are Piaget's 4 stages of cognitive development?",back:"1. Sensorimotor (0–2 years)\n2. Preoperational (2–7 years)\n3. Concrete Operational (7–11 years)\n4. Formal Operational (11+ years)"},
+{front:"What is the APGAR score?",back:"A rapid assessment at 1 and 5 minutes after birth.\nA = Appearance (colour)\nP = Pulse (heart rate)\nG = Grimace (reflex irritability)\nA = Activity (muscle tone)\nR = Respiration\nScore 7–10 = good; 4–6 = moderate difficulty; 0–3 = immediate resuscitation"},
+{front:"What is the Guthrie test?",back:"A heel-prick blood sample collected after 48 hours of age. Screens for 28+ rare but serious metabolic, endocrine, and genetic conditions (e.g. PKU, cystic fibrosis)."},
+{front:"When does the posterior fontanelle close?",back:"1–2 months of age.\n(Anterior fontanelle closes at 7–19 months.)"},
+{front:"What is object permanence?",back:"Understanding that objects continue to exist even when they can't be seen or heard. Develops during Piaget's sensorimotor stage (0–2 years)."},
+{front:"What is conservation (Piaget)?",back:"Understanding that quantity remains the same despite changes in shape/appearance. E.g., a narrow tall glass has the same amount of liquid as a wide short glass. Develops in the concrete operational stage (7–11 years)."},
+{front:"What is egocentrism?",back:"The inability to see a situation from another person's point of view. Characteristic of Piaget's preoperational stage (2–7 years)."},
+{front:"When does walking typically begin?",back:"12–15 months independently.\nReview if not walking by 18 months."},
+{front:"When do first words appear?",back:"Around 12 months.\n2–3 words at 12–15 months.\nSeveral single words by 15–18 months.\nSimple 2–3 word sentences by 2 years."},
+{front:"What type of play do infants/toddlers use?",back:"Parallel play — playing alongside but not with other children."},
+{front:"What play do preschoolers (3–5) enjoy?",back:"Make-believe / imaginative play.\nAt 4: cooperative play, increasingly creative.\nAt 5: wants to please and be like friends."},
+{front:"What is sociocentric thinking?",back:"Understanding that others have their own thoughts and perspectives. Develops in school-age children (Industry vs Inferiority stage)."},
+{front:"What gland triggers hormone production in puberty?",back:"The pituitary gland.\nStimulates testosterone (males) and oestrogen/progesterone (females)."},
+{front:"When is fetal viability?",back:"23 weeks gestation is now considered viable.\n20–35% survival at 23 weeks.\n50–70% survival at 24–25 weeks.\nUp to 90% beyond 26 weeks."},
+{front:"What is resilience in children?",back:"The ability of children to manage during difficult situations and times of stress."},
+{front:"What are the periods of prenatal development?",back:"1. Germinal (weeks 1–2)\n2. Embryonic (weeks 3–8)\n3. Foetal (week 9 to birth)"},
+{front:"When does the social smile appear?",back:"At approximately 6 weeks of age."},
+{front:"What is the pincer grip and when does it emerge?",back:"The ability to pick up small objects between thumb and forefinger. Emerges at 9–10 months."},
+{front:"How fast is a 14-year-old's reaction time vs a 6-year-old's?",back:"Twice as fast. Reaction time steadily improves throughout middle childhood."}
+],
+questions:[
+{q:"Maternal mental health can have:",options:["some effect on the emerging mother-infant bond","a detrimental effect on the mother-infant bond","no effect on the emerging mother-infant bond","a medium effect on the mother-infant bond"],answer:1,explanation:"Maternal mental health has a significant detrimental effect on the mother-infant bond. Postnatal depression and anxiety can impair bonding, attachment, and the infant's emotional development."},
+{q:"A baby's brain is:",options:["50% formed at birth","30% formed at birth","fully formed at birth","only 15% formed at birth"],answer:1,explanation:"At birth, a baby's brain is approximately 25–30% of its adult size. While structural formation is complete by 34 weeks gestation, the brain continues significant development (myelination, synapse formation) after birth — reaching 80% by age 3."},
+{q:"What environments are important for the healthy development of children?",options:["quiet and calm","none of the choices","stable and loving","noisy and busy"],answer:2,explanation:"Children thrive in stable and loving environments. Consistent, nurturing caregiving supports healthy physical, cognitive, emotional, and social development."},
+{q:"Genes are:",options:["a segment of DNA that carries information and instructions that determine what an organism is going to look like and how it will function","made of denim","either X or Y","double helix strands"],answer:0,explanation:"Genes are segments of DNA on chromosomes that carry hereditary information and instructions determining an organism's traits and functions."},
+{q:"Piaget's first stage of cognitive development is:",options:["trust vs mistrust","sensorimotor","pre-operational","concrete"],answer:1,explanation:"The sensorimotor stage (0–2 years) is Piaget's first stage. Trust vs Mistrust is Erikson's first psychosocial stage — don't confuse the two theorists!"},
+{q:"The correct order of periods of prenatal development are:",options:["Germinal - Embryonic - Foetal","Germinal - Foetal - Embryonic","Embryonic - Germinal - Foetal","Embryonic - Foetal - Germinal"],answer:0,explanation:"Germinal (weeks 1–2: cell division and implantation) → Embryonic (weeks 3–8: major organ formation) → Foetal (week 9 to birth: growth and maturation)."},
+{q:"Infants and toddlers initially socialise through:",options:["co-operative play","parallel play","they don't play at all","associative play"],answer:1,explanation:"Parallel play is when children play alongside each other without directly interacting. This is the earliest form of social play in infants and toddlers."},
+{q:"Preschool children (ages 3–5) enjoy:",options:["team activities","make believe play","all of the options","peek a boo"],answer:1,explanation:"Preschoolers enjoy make-believe/imaginative play. At 4 years they engage in increasingly creative make-believe and cooperative play."},
+{q:"Resilience in children can be described as:",options:["having exposure to risk factors","stress and adversity","the ability of children to manage during difficult situations and times of stress","attachment to an adult-figure"],answer:2,explanation:"Resilience is the ability of children to cope, adapt, and manage during difficult situations and times of stress. It is a protective factor, not a risk factor."},
+{q:"Erikson's psychosocial stage of preschoolers (3–5 years) is called:",options:["Sensorimotor","Industry vs inferiority","Initiative vs guilt","Autonomy vs shame and doubt"],answer:2,explanation:"Initiative vs Guilt (3–5 years): Children begin to assert power, plan activities, initiate play, and ask many questions. Sensorimotor is Piaget (not Erikson). Industry vs Inferiority is school age."},
+{q:"By what age can children typically ride a 2-wheel bicycle?",options:["11 years old","9 years old","5 years old","7 years old"],answer:3,explanation:"Children can typically ride a 2-wheel bicycle by age 7, as motor skills like balance, coordination, and agility have become sufficiently refined during middle childhood."},
+{q:"Industry vs Inferiority covers which age range?",options:["School aged","Infancy","Adolescence","Preschool"],answer:0,explanation:"Industry vs Inferiority is Erikson's stage for school-aged children (5–11 years). Children develop competence through learning skills and feel proud when successful."},
+{q:"During middle childhood, children understand reversibility?",options:["True","False"],answer:0,explanation:"True. Reversibility is understanding that actions can be undone. This is a key feature of Piaget's Concrete Operational stage (7–11 years), which coincides with middle childhood."},
+{q:"What does the term 'Sociocentric' mean?",options:["Understand that their thoughts are individual","It is all about their peer group","Others have their own thoughts","Their thoughts may be offensive to others"],answer:1,explanation:"Sociocentric means 'centred on the social group' — it is all about their peer group. School-aged children become sociocentric, understanding that others have their own thoughts and perspectives, and peers become central to their world."},
+{q:"During middle childhood, children become more selective about their peer group. Which statement is NOT true?",options:["Connect with both same and opposite sex","Make mostly negative judgements about others","Peers become really important","Make mostly positive judgments about others"],answer:1,explanation:"Children in middle childhood make mostly POSITIVE judgements about others, not negative ones. They do become more selective, and peers become very important, but their judgements are surprisingly positive."},
+{q:"Children in middle childhood compare themselves to others through observation?",options:["True","False"],answer:0,explanation:"True. Children in middle childhood observe and compare themselves to peers — this is part of their developing self-concept and social awareness."},
+{q:"Is conflict with peers more or less common in middle childhood?",options:["More","Less"],answer:1,explanation:"Conflict is LESS common in middle childhood due to improved social skills including better communication, listening, and patience."},
+{q:"Slower growth occurs during which years?",options:["9–12 years","6–8 years","4–6 years","3–5 years"],answer:1,explanation:"Growth is slow during 6–8 years at approximately 5–6 cm and 3.5 kg per year. The 9–12 year period sees a growth spurt associated with puberty onset."},
+{q:"What gland triggers the production of hormones?",options:["Thymus","Pituitary","Thyroid","Medulla"],answer:1,explanation:"The pituitary gland triggers the production of sex hormones. It stimulates testosterone in males and oestrogen/progesterone in females, initiating puberty."},
+{q:"Reaction time improves in this stage — how much faster is the reaction of a 14-year-old compared to a 6-year-old?",options:["Twice","Somewhat","Quadruple","Triple"],answer:0,explanation:"A 14-year-old is TWICE as fast as a 6-year-old. Steady improvements in reaction time occur throughout middle childhood as the nervous system matures."},
+{q:"At what age do children begin to process more complex ideas such as pregnancy, addition and subtraction?",options:["6–8 years old","> 13 years old","3–5 years old","9–12 years old"],answer:0,explanation:"6–8 year olds begin processing more complex ideas. They develop self-control, understand social expectations, and can follow rules in various settings."},
+{q:"Do 6–8 year olds look to peers for information and advice?",options:["True","False"],answer:1,explanation:"False. Looking to peers and media for information and advice begins at 9–12 years. 6–8 year olds are developing independent thinking but still rely primarily on family."},
+{q:"At what age do children begin to consider what people have, or worked for, when thinking about distributive justice?",options:["6 years old","8 years old","7 years old","9 years old"],answer:1,explanation:"At age 8, children can reason that some people should have more because they worked harder. Age 6 = equal sharing. Age 7 = considering different needs."},
+{q:"Do 6–8 year olds test the boundaries and push for independence?",options:["True","False"],answer:1,explanation:"False. 6–8 year olds are more about following rules and recognising appropriate behaviour. Pushing for greater independence is more characteristic of 9–12 year olds who take on increased responsibility and autonomy."},
+{q:"Do 9–12 year olds highly value privacy?",options:["True","False"],answer:0,explanation:"True. 9–12 year olds increasingly value their privacy as they develop a stronger sense of self and push for greater independence."},
+{q:"Where does implantation occur in the female?",options:["vagina","uterus","cervix","fallopian tubes"],answer:1,explanation:"Implantation occurs in the uterus. The fertilised egg (blastocyst) embeds itself into the uterine wall lining (endometrium)."},
+{q:"According to Erikson, what is the stage called for Infancy (birth to 18 months)?",options:["Autonomy vs Shame and Doubt","Initiative vs Guilt","Trust vs Mistrust","Industry vs Inferiority"],answer:2,explanation:"Trust vs Mistrust is Erikson's first stage (birth–18 months). The infant must determine whether the world is safe and predictable through consistent, loving caregiving."},
+{q:"According to Erikson, what is the stage called for Adolescence (12–20 years)?",options:["Identity vs Role Confusion","Industry vs Inferiority","Intimacy vs Isolation","Autonomy vs Shame and Doubt"],answer:0,explanation:"Identity vs Role Confusion (12–20 years): Adolescents explore who they are and develop their personal identity. This is the most unstable and challenging stage for identity development."},
+{q:"How many stages are there in Erikson's psychosocial development?",options:["5","6","8","7"],answer:2,explanation:"Erikson proposed 8 stages of psychosocial development spanning from birth to old age."},
+{q:"How many stages are there in Piaget's cognitive development?",options:["3","6","4","5"],answer:2,explanation:"Piaget proposed 4 stages: Sensorimotor, Preoperational, Concrete Operational, and Formal Operational."},
+{q:"The Formal Operational stage (11 years to adulthood) would be visible by:",options:["Individuals demonstrate the ability to think abstractly, reason logically, and draw conclusions","Comprehends simple abstract but thinking is usually concrete and literal","Egocentrism is evident in this stage","The person starts to use concepts of number, time, space, and volume"],answer:0,explanation:"The Formal Operational stage is characterised by abstract thinking, logical reasoning, and drawing conclusions. Egocentrism is preoperational. Concrete and literal thinking is concrete operational."},
+{q:"The Preoperational stage (2 to 7 years) would be visible by:",options:["The person can think logically but can only apply it to physical objects","The person begins to use language and think symbolically","Object permanence and separation anxiety develops in this stage","Can engage in hypothetical thinking and scientific reasoning"],answer:1,explanation:"The Preoperational stage is characterised by the emergence of language and symbolic thinking. Object permanence is sensorimotor. Logical thinking about physical objects is concrete operational. Hypothetical thinking is formal operational."},
+{q:"At what age does a baby smile spontaneously?",options:["3–4 months old","1–2 months old","2–3 months old","4–5 months old"],answer:1,explanation:"Babies begin smiling spontaneously at 1–2 months. The true social smile (in response to people) appears at approximately 6 weeks of age."},
+{q:"At what age can a baby typically sit unsupported?",options:["5–6 months old","8–9 months old","7–8 months old","6–7 months old"],answer:3,explanation:"Babies typically sit unsupported around 6–7 months. Earlier (4–7 months) they sit with support. Getting to sitting position independently comes at 8–12 months."},
+{q:"At what age can a child say several single words?",options:["15–18 months old","12 months old","2 years old","12–15 months old"],answer:0,explanation:"By 15–18 months, toddlers typically have several single words in their vocabulary. At 12 months they say first words (1–3), and by 12–15 months they use 2–3 words."},
+{q:"Which stage of development is most unstable and challenging regarding the development of personal identity?",options:["Pre school","Early adulthood","Adolescence","School aged"],answer:2,explanation:"Adolescence (Identity vs Role Confusion) is the most unstable and challenging stage for developing personal identity as teens explore who they are."},
+{q:"A nurse evaluating a two-year-old would expect to observe which of the following?",options:["Uses a knife to cut food","Pours own milk into a cup","Uses a cup to drink","Uses a fork to eat"],answer:2,explanation:"By 24 months, toddlers can use a spoon and drink from a cup. Using a knife, pouring independently, and using a fork properly are later skills."},
+{q:"A 5-month-old infant demonstrating the highest developmental achievement would:",options:["Link syllables together","Use simple words such as 'mama'","Use monosyllabic babbling","Coo when comforted"],answer:2,explanation:"At 5 months, the highest expected level is monosyllabic babbling (e.g. 'ba', 'da'). Cooing is 2–3 months (lower level). Linking syllables is 6–8 months. Simple words is 12+ months."},
+{q:"The most appropriate activity for a 5-year-old in traction following a femur fracture would be:",options:["Large picture books","A sports video","Crayons and coloring book","A radio"],answer:2,explanation:"Crayons and a colouring book are developmentally appropriate for a 5-year-old — they support fine motor skills, creativity, and are engaging while the child is immobilised."},
+{q:"For a hospitalised 16-year-old post-appendectomy, which nursing intervention best facilitates normal growth and development?",options:["Encourage the child to rest and read","Allow the family to bring in favourite computer games","Encourage the parents to room-in","Allow participation in activities with same age group when condition permits"],answer:3,explanation:"Peer interaction is essential for adolescent development (Identity vs Role Confusion). Allowing participation with same-age peers supports normal psychosocial development."},
+{q:"Which activity best promotes health and maintenance for senior citizens?",options:["Walking 3–5 times a week for 30 minutes","Aerobics 3 times a week for 30 minutes","Gardening every day for an hour","Sculpting twice a week for 60 minutes"],answer:0,explanation:"Walking 3–5 times per week for 30 minutes is safe, accessible, low-impact exercise appropriate for most seniors. It supports cardiovascular health, bone density, and mobility."}
+]},
+
+// ══════════════════════════════════════════════════════════
+// TOPIC 2 — Growth & Development Practice Quiz 2 (26 Qs)
+// ══════════════════════════════════════════════════════════
+{id:"growthdev2",title:"Growth & Development 2",subtitle:"Milestones, Fine/Gross Motor, Prenatal & Newborn",icon:"👶",color:"#1565C0",accentLight:"#BBDEFB",
+notes:[
+{heading:"Key Motor Milestones",
+summary:[
+"Walking independently: 12–15 months.",
+"Sits unsupported: 6–7 months. Crawling: 8–12 months (characteristic 9-month milestone).",
+"Hops on one foot: 4 years. Rides tricycle: 3 years.",
+"Stacks 3 blocks: approximately 15–18 months.",
+"Gross motor skills: large body movements — hopping, running, jumping, kicking.",
+"Fine motor skills: small precise movements — using cutlery, scissors, drawing, buttoning."
+],
+detailed:[
+"Walking independently typically begins at 12–15 months. If a child is not walking by 18 months, a developmental review is recommended. Walks backwards and up steps by 18–24 months. Throws and kicks a ball at 18–24 months. Jumps in place at 24 months.",
+"Sitting unsupported develops around 6–7 months. Crawling (on belly then hands-and-knees) develops at 8–12 months — crawling is the characteristic milestone of a 9-month-old. Pulls to stand at 8–12 months.",
+"Hopping on one foot: 4 years (can hop and stand on one foot for 2 seconds). Rides a tricycle: 36 months. By 5 years, children show significantly more independence and coordination.",
+"Fine motor milestones in toddlers include using a fork and spoon (24 months), stacking 3 blocks (~15–18 months), scribbling (15–18 months), and developing the pincer grip (9–10 months).",
+"Gross motor skills involve large muscle groups: hopping on one foot, running, jumping, throwing. Fine motor skills involve small precise movements: using scissors, drawing shapes, buttoning a shirt. This distinction is commonly tested.",
+"Speaking in short sentences (2–3 word combinations) is the developmental milestone typically occurring around 2 years of age. By 2 years, vocabulary is expanding rapidly."
+]},
+{heading:"Psychosocial & Cognitive Stages Review",
+summary:[
+"Erikson: 1–3 years = Autonomy vs Shame/Doubt.",
+"Industry vs Inferiority = learning to be productive and successful in school.",
+"Formal Operational = abstract thinking and problem-solving.",
+"Gender identity begins developing around 2–3 years (self-recognition at 2.5 years).",
+"Dressing independently: approximately 5 years.",
+"Complex play (fantasy/role-playing): preschoolers (3–5 years).",
+"Understanding and following game rules: approximately 6 years."
+],
+detailed:[
+"Erikson's stage for 1–3 years: Autonomy vs Shame and Doubt. The toddler is developing a sense of personal control and independence. Success leads to feelings of autonomy; overly restrictive parenting can lead to shame and doubt.",
+"Industry vs Inferiority (school age, 5–11 years) is the stage where children learn to be productive and successful. They build competence through schoolwork, social activities, and developing skills. Recognition and encouragement foster a sense of industry.",
+"Formal Operational (Piaget, 11+ years) is when abstract thinking, hypothetical reasoning, and problem-solving reach their highest development. This is most developed in adolescents. Concrete Operational (7–11) involves logical thinking limited to concrete objects.",
+"Gender identity: begins developing around 2–3 years. At 2.5 years, children begin identifying their own gender (self-recognition). By 3–5 years, they can increasingly identify the gender of others and develop understanding of gender stereotypes.",
+"Dressing independently develops around age 5, when children can manage most clothing independently. This reflects increasing fine motor skills and independence.",
+"Fantasy and role-playing (complex play): This is characteristic of PRESCHOOLERS (3–5 years). At 4 years, children engage in increasingly creative make-believe play and 'mums and dads' scenarios. Infants do sensory play, toddlers do parallel play.",
+"Understanding and following rules in games: approximately 6 years. This aligns with the beginning of Piaget's Concrete Operational stage and Erikson's Industry vs Inferiority. Children develop self-control and understand social expectations."
+]}
+],
+flashcards:[
+{front:"When do children begin walking independently?",back:"12–15 months.\nReview if not walking by 18 months."},
+{front:"What milestone occurs at 2 years of age?",back:"Speaking in short sentences (2–3 word combinations).\nAlso: uses spoon and cup, jumps in place."},
+{front:"Erikson's stage for age 1–3 years?",back:"Autonomy vs Shame and Doubt.\nDeveloping personal control and independence."},
+{front:"What is the Formal Operational stage?",back:"Piaget's 4th stage (11+ years).\nAbstract thinking, hypothetical reasoning, problem-solving.\nMost developed in adolescents."},
+{front:"What is a gross motor skill?",back:"Skills using large muscle groups:\nHopping, running, jumping, throwing, kicking.\n(vs Fine motor: scissors, drawing, cutlery)"},
+{front:"When does gender identity begin?",back:"Around 2–3 years.\nSelf-recognition of gender at 2.5 years."},
+{front:"What is the purpose of APGAR?",back:"To evaluate the newborn's condition immediately after birth.\nAssessed at 1 and 5 minutes.\nScored on Appearance, Pulse, Grimace, Activity, Respiration."},
+{front:"When is fetal heart rate first heard on ultrasound?",back:"Approximately 6 weeks gestation (transvaginal ultrasound)."},
+{front:"What is fetal viability?",back:"23 weeks gestation is now considered viable.\n24 weeks = 50–70% survival.\n24 weeks is the traditional answer for 'typical' viability."},
+{front:"Primary function of the placenta?",back:"To nourish the foetus — providing oxygen and nutrients.\nActs as a life-support system connecting fetal and maternal circulations via the umbilical cord."}
+],
+questions:[
+{q:"At what age do most children begin to walk independently?",options:["12 months","15 months","6 months","9 months"],answer:0,explanation:"Walking independently typically begins at 12–15 months, with 12 months being the earliest typical age. Review is recommended if not walking by 18 months."},
+{q:"Which developmental milestone typically occurs around 2 years of age?",options:["Drawing a person with at least three body parts","Riding a bicycle","Speaking in short sentences","Walking"],answer:2,explanation:"At 2 years, children speak in short sentences (2–3 word combinations). Drawing a person with body parts is 4+ years. Walking begins at 12–15 months."},
+{q:"At what age should a child be able to stack three blocks?",options:["18 months","24 months","12 months","36 months"],answer:0,explanation:"Children can make a tower of 3 cubes at approximately 15–18 months. The lecture notes state 'tower of 3 cubes around 15 months', making 18 months the closest answer."},
+{q:"According to Erikson, the psychosocial stage for a child aged 1 to 3 years is:",options:["Trust vs. Mistrust","Industry vs. Inferiority","Autonomy vs. Shame/Doubt","Initiative vs. Guilt"],answer:2,explanation:"Autonomy vs Shame/Doubt (1–3 years): Toddlers develop independence. Trust vs Mistrust is infancy. Initiative vs Guilt is 3–5 years."},
+{q:"The development of fine motor skills in toddlers includes:",options:["Running","Using a pencil","Jumping","Using a fork and spoon"],answer:3,explanation:"Using a fork and spoon is a fine motor skill appropriate for toddlers (by 24 months they can use a spoon and cup). Running and jumping are gross motor skills."},
+{q:"At what age do children typically begin to develop gender identity?",options:["2–3 years","8–9 years","6–7 years","4–5 years"],answer:0,explanation:"Gender identity begins developing at 2–3 years. At approximately 2.5 years, children begin identifying their own gender (self-recognition)."},
+{q:"A child's ability to engage in abstract thinking and problem-solving is characteristic of which stage?",options:["Preoperational","Sensorimotor","Concrete operational","Formal operational"],answer:3,explanation:"The Formal Operational stage (11+ years) is characterised by abstract thinking, hypothetical reasoning, and complex problem-solving abilities."},
+{q:"At what age do most children develop the ability to dress themselves independently?",options:["3 years","4 years","2 years","5 years"],answer:3,explanation:"Children typically dress independently by age 5. At this age they show increased independence and can manage most clothing items without assistance."},
+{q:"The stage of psychosocial development where a child learns to be productive and successful in school is known as:",options:["Autonomy vs. Shame/Doubt","Industry vs. Inferiority","Trust vs. Mistrust","Initiative vs. Guilt"],answer:1,explanation:"Industry vs Inferiority (school age, 5–11 years): Children develop competence through learning, skills, and being productive. Success builds confidence; failure leads to feelings of inferiority."},
+{q:"At what age do children typically begin to understand the concept of taking turns?",options:["8 years","2 years","4 years","6 years"],answer:2,explanation:"Around age 4 (preschool), children begin cooperative play and understand taking turns. This coincides with cooperative play and the Initiative vs Guilt stage."},
+{q:"The ability to engage in more complex forms of play, such as fantasy and role-playing, is seen in which age group?",options:["Infants","Toddlers","Preschoolers","School-age children"],answer:2,explanation:"Preschoolers (3–5 years) engage in make-believe/imaginative play. At 4 years they are increasingly creative with make-believe and 'mums and dads' role-play."},
+{q:"At what age is a child typically able to hop on one foot?",options:["5 years","6 years","4 years","3 years"],answer:2,explanation:"Children can hop on one foot at 4 years (hopping and standing on one foot for 2 seconds). At 3 years they can briefly stand on one foot."},
+{q:"The development of the ability to understand others' perspectives is known as:",options:["Conservation","Empathy","Abstract thinking","Egocentrism"],answer:1,explanation:"Empathy is understanding others' feelings and perspectives. Conservation is about quantity. Egocentrism is the INABILITY to see others' perspectives. Abstract thinking is broader cognitive ability."},
+{q:"The typical age range for the eruption of permanent teeth is:",options:["6–10 years old","6–8 years old","8–10 years old","4–8 years old"],answer:1,explanation:"Permanent teeth typically begin erupting at 6–8 years. The lecture notes state that during 6–8 years, children 'lose baby teeth and grow adult teeth'."},
+{q:"A child who can follow multi-step directions and solve simple math problems is likely in which developmental stage?",options:["Concrete operational","Preoperational","Formal operational","Sensorimotor"],answer:0,explanation:"The Concrete Operational stage (7–11 years) involves logical thinking about concrete objects, following multi-step directions, and solving simple math problems."},
+{q:"At what age do children typically develop the ability to understand and follow rules in games?",options:["4 years","6 years","10 years","8 years"],answer:1,explanation:"At 6 years (beginning of middle childhood/Concrete Operational stage), children can follow rules and recognise appropriate behaviour in various settings."},
+{q:"Which developmental milestone is characteristic of a 9-month-old infant?",options:["Crawling","Saying first words","Rolling over","Walking"],answer:0,explanation:"Crawling is characteristic of 9 months (8–12 month range). Rolling over is 4–7 months. First words are 12 months. Walking is 12–15 months."},
+{q:"The ability to engage in abstract reasoning and problem-solving is most developed in which age group?",options:["Adolescents","Early adulthood","School-age children","Preschoolers"],answer:0,explanation:"Abstract reasoning is most developed in adolescents (Formal Operational stage, 11+ years). This is when hypothetical thinking and scientific reasoning emerge."},
+{q:"Which of the following is an example of a gross motor skill?",options:["Hopping on one foot","Using scissors","Drawing shapes","Buttoning a shirt"],answer:0,explanation:"Hopping on one foot uses large muscle groups = gross motor skill. Using scissors, drawing, and buttoning are all fine motor skills requiring small, precise movements."},
+{q:"A child who develops friendships based on mutual interests and trust is likely in which developmental stage?",options:["Adolescence","Late adolescence","Early childhood","Middle childhood"],answer:3,explanation:"In middle childhood (6–12 years), friendships shift from convenience-based (proximity) to selectivity based on common interests and trust."},
+{q:"The typical age for the onset of puberty in girls is:",options:["12–14 years","8–10 years","10–12 years","14–16 years"],answer:2,explanation:"Puberty onset in girls is typically 8–14 years, with the most common range being 10–12 years. The lecture notes state hormone production begins 'earlier in girls (9–12)'."},
+{q:"What is the primary purpose of prenatal vitamins during pregnancy?",options:["To support foetal development","To reduce nausea","To prevent maternal anaemia","To improve digestion"],answer:0,explanation:"Prenatal vitamins primarily support foetal development. Folic acid prevents neural tube defects, and iron supports fetal blood cell production and maternal health."},
+{q:"What is the purpose of the APGAR score?",options:["To evaluate the newborn's condition immediately after birth","To diagnose postpartum depression","To monitor foetal growth","To assess the risk of preterm labor"],answer:0,explanation:"APGAR is a rapid assessment at 1 and 5 minutes after birth evaluating Appearance, Pulse, Grimace, Activity, and Respiration to determine if the newborn needs immediate intervention."},
+{q:"At what gestational age is the fetal heart rate typically heard on ultrasound?",options:["10 weeks","16 weeks","12 weeks","6 weeks"],answer:3,explanation:"The fetal heart rate can be detected by transvaginal ultrasound from approximately 6 weeks gestation, when the heart begins beating."},
+{q:"What is the primary function of the placenta?",options:["To facilitate maternal digestion","To nourish the foetus","To filter foetal blood","To provide oxygen to the mother"],answer:1,explanation:"The placenta nourishes the foetus by providing oxygen and nutrients. It acts as a life-support system, connecting the fetal and maternal circulatory systems via the umbilical cord."},
+{q:"At what gestational age does fetal viability typically occur?",options:["32 weeks","20 weeks","28 weeks","24 weeks"],answer:3,explanation:"Fetal viability typically occurs at 24 weeks (50–70% survival). While 23 weeks is now considered viable (20–35% survival), 24 weeks is the traditional threshold for typical viability."}
+]},
+
+// ══════════════════════════════════════════════════════════
+// TOPIC 3 — Lifespan Early Childhood & Preschool (56 Qs)
+// ══════════════════════════════════════════════════════════
+{id:"lifespanec",title:"Lifespan & Preschool",subtitle:"Early Childhood, Preschool, Middle Childhood & Adolescence",icon:"🧒",color:"#6A1B9A",accentLight:"#E1BEE7",
+notes:[
+{heading:"Infancy & Early Childhood (0–3 years)",
+summary:[
+"Erikson: Trust vs Mistrust (infancy) → Autonomy vs Shame (early childhood).",
+"Piaget: Sensorimotor stage — object permanence develops.",
+"APGAR at birth. Guthrie test (heel prick) after 48 hours. Hearing screening at 4 weeks.",
+"Posterior fontanelle closes 1–2 months. Anterior fontanelle 7–19 months.",
+"Pincer grip at 9–10 months. Walking backwards/up steps by 18–24 months.",
+"Social smile at 6 weeks. First words at 12 months. 2–3 word sentences by 2 years.",
+"Stranger anxiety at 8–12 months. Gender identification begins at 2.5 years.",
+"Visuomotor development = combination of perceptual and fine motor development.",
+"Developmental delay = significant lag in gross motor, fine motor, visuomotor, language or social skills."
+],
+detailed:[
+"Erikson's stages for this period: Trust vs Mistrust (birth–18 months) — babies rely on parents/caregivers to meet their needs. Trust is built through basic care and love. Autonomy vs Shame and Doubt (1–3 years) — developing independence.",
+"Piaget's Sensorimotor stage (0–2 years): infants learn through senses and motor actions. Object permanence develops — understanding objects exist even when not visible. Separation anxiety also develops.",
+"Newborn assessments: APGAR at 1 and 5 minutes after birth. Guthrie test (heel prick) after 48 hours screens for 28+ metabolic conditions. Newborn hearing screening at 4 weeks of age (NZ). Core checks include anthropometric measurements, musculoskeletal, cardiovascular, and eyes.",
+"Fontanelles: posterior closes by 1–2 months; anterior closes between 7–19 months. Sunken = possible dehydration. Bulging = possible raised intracranial pressure.",
+"Motor milestones: pincer grip 9–10 months. Tower of 3 cubes ~15 months. Walking backwards and up steps 18–24 months. Uses spoon/cup by 24 months.",
+"Language: social smile at ~6 weeks. First words at 12 months. Uses 2–3 words at 12–15 months. Simple 2–3 word sentences by 2 years.",
+"Social-emotional: stranger anxiety (shy/anxious with strangers) at 8–12 months. Gender identification begins at 2.5 years. Children play for fun, learning, and emotional release.",
+"Visuomotor development is a combination of perceptual (visual) and fine motor development — the ability to coordinate what you see with hand movements.",
+"Developmental delay = a significant lag in gross motor, fine motor, visuomotor coordination, language, or social skills compared to age-appropriate expectations."
+]},
+{heading:"Preschool (3–5 years)",
+summary:[
+"Erikson: Initiative vs Guilt — asserting power, planning activities, asking questions.",
+"Piaget: Preoperational stage — language, symbolic thinking, egocentrism.",
+"Physical: hops on one foot at 4 years. Handedness established by 5.",
+"Language: 'he'/'she' correctly at 4. Future tense at 5. Says first and last name at 5.",
+"Social: 4-year-olds struggle to tell real from pretend (normal development). 5-year-olds CAN tell real vs pretend.",
+"Play: make-believe/imaginative. Cooperative play at 4. Wants to please friends at 5.",
+"Authoritarian parenting = values compliance, non-negotiable standards.",
+"B4 School Check at 4 years: assesses school readiness and identifies health needs early.",
+"SKIP: one of six things children need is love and warmth."
+],
+detailed:[
+"Erikson's Initiative vs Guilt (3–5 years): Children begin to assert power and control. They develop trust in the world as safe. Increasing ability to do tasks independently. Mistakes are common as they explore. Enjoy planning activities, creating games, and asking many questions.",
+"Piaget's Preoperational stage (2–7 years): language and symbolic thinking emerge. Egocentrism — can't see from another's viewpoint. Cannot classify objects using various aspects (that's concrete operational). If two unrelated events happen together, one is assumed to have caused the other (transductive reasoning). Size judged by height OR width, not both (centration).",
+"Conservation = understanding quantity doesn't change with appearance. E.g., a narrow tall glass has the same liquid as a wide short glass. This develops in concrete operational (7–11), NOT preoperational.",
+"Physical development: at 4 years — hopping and standing on one foot for 2 seconds. At 5 years — handedness established, bladder and bowel control, 20/20 vision. Beginning to lose baby teeth can start around 5–6.",
+"Language at 4: uses 'he' and 'she' correctly, sings songs from memory, tells stories. Language at 5: uses future tense, says first and last name, speaks very clearly, can say name and address.",
+"Social-emotional at 4: enjoys imaginative play, prefers playing with others, cooperates during play, STRUGGLES to distinguish real from pretend (this is NORMAL at age 4). At 5: can tell what is real vs pretend, wants to please friends, more independent.",
+"A 4-year-old who cannot tell what is real and what is make-believe is showing NORMAL development — not delayed cognition or poor emotional regulation.",
+"Parenting styles: Authoritarian = values compliance, sets non-negotiable standards. Authoritative = firm but warm, encourages independence. Permissive = few rules, very lenient. Neglectful = uninvolved.",
+"B4 School Check: carried out at 4 years to assess school readiness and identify health needs early. Part of the Well Child/Tamariki Ora programme.",
+"SKIP (Strategies with Kids, Information for Parents): one of the six things children need is love and warmth."
+]},
+{heading:"Middle Childhood (6–12 years)",
+summary:[
+"Piaget: Concrete Operational (7–11) — logical thinking with concrete objects.",
+"Erikson: Industry vs Inferiority (6–11 years) — building competence through learning.",
+"Physical (6–8): slower growth 5–6 cm/year, lose baby teeth, improved coordination.",
+"Physical (9–12): puberty onset. Pituitary gland triggers hormones.",
+"Sociocentric thinking — understanding others have their own thoughts.",
+"Peer relationships become more selective and stable. Conflict less common.",
+"Moral development: Age 6 = equal sharing. Age 8 = merit-based reasoning. 9–12 = social approval."
+],
+detailed:[
+"Piaget's Concrete Operational stage (7–11 years): children think logically about concrete objects. Understand reversibility and conservation. Can follow multi-step directions and solve simple problems. Cannot yet think abstractly.",
+"Erikson's Industry vs Inferiority (6–11 years): children build competence through school, friendships, and everyday skills. Sociocentric thinking develops — understanding others have their own thoughts. If they experience constant criticism or failure, they may feel inferior.",
+"Physical changes 6–8: slower growth (5–6 cm, 3.5 kg/year), lose baby teeth and grow adult teeth, improved coordination and balance. Motor skills like running, jumping, hopping become more refined. Reaction time improves — a 14-year-old is twice as fast as a 6-year-old.",
+"Physical changes 9–12: onset of puberty. Girls typically 9–12, boys 11–14. Pituitary gland triggers hormone production. Visible changes: oilier skin, sweating, body hair growth, body proportions shift. Females: widening hips, early breast development. Males: broadening shoulders.",
+"Cognitive development 6–8: developing self-control, understanding social expectations. Can follow rules. Growing individuality and independent thinking. Process complex ideas like addition and subtraction.",
+"Cognitive development 9–12: increasing influence of peers and media. Growth in abstract thinking and social awareness. Take on increased responsibility. Begin to look to peers for information and advice.",
+"Peer relationships become more selective and stable, shifting from convenience-based to common interests. Conflict is less common due to improved social skills. Children make mostly positive judgements about others.",
+"Moral development: Age 6 = distributive justice (equal sharing). Age 7 = considering different needs. Age 8 = reasoning about merit/effort. 9–12 = motivated by social approval, shifts from 'what's in it for me' to 'what will others think'.",
+"Emotional changes 9–12: increased self-consciousness, mood swings, desire for independence. Growing insecurity and self-doubt. Test limits and push for independence. Highly value privacy."
+]},
+{heading:"Adolescence: Physical Development",
+summary:[
+"Puberty: girls onset 8–14 years (mean 10.5 years). Boys onset 9–14 years (mean 11.5–12 years).",
+"First sign in boys: testicular enlargement. First sign in girls: breast budding.",
+"Tanner stages (P1–P5): 5 stages from childhood to full maturity for sexual development.",
+"Precocious puberty: onset <8 years in girls, <9 years in boys. 5× more common in girls.",
+"Physical development 10–14: Girls — body fat increases, breasts enlarge, menarche, hips widen. Boys — testicles/penis grow, voice deepens, muscle mass increases.",
+"Both sexes 10–14: height/weight increase, skin/hair become oilier, pimples, body hair grows, brain develops.",
+"Physical development 15–19: Girls reach full physical development. Boys reach close to full development. Facial hair appears in boys. Eating habits may become sporadic."
+],
+detailed:[
+"Puberty is the physiological transition from childhood to reproductive maturity. Associated with growth spurt and appearance of primary and secondary sexual characteristics. Onset: girls 8–14 years (mean 10.5 years), boys 9–14 years (mean 11.5–12 years).",
+"Tanner stages (Marshall and Tanner, P1–P5): 5 stages from childhood to full maturity. Reflect progression in changes of external genitalia and sexual hair. Separate staging for males and females.",
+"Precocious puberty: onset of secondary sexual characteristics before age 8 in girls or before age 9 in boys. 5 times more common in girls. Usually benign central process in girls. Pathological in approximately 50% of boys — requires investigation.",
+"Physical development 10–14 (Girls): body fat increases, breasts begin to enlarge, menstrual periods begin (menarche typically 10–14 years), hips widen.",
+"Physical development 10–14 (Boys): testicles and penis grow (testicular enlargement is the FIRST sign), voice deepens, increase in muscle mass.",
+"Physical development 10–14 (Both): height and weight increase, skin and hair become oilier, pimples may appear, body hair grows, hormonal levels change, breasts can get tender (both sexes), brain develops.",
+"Physical development 15–19 (Girls): usually reach full physical development.",
+"Physical development 15–19 (Boys): reach close to full physical development. Weight and height gain continue. Voice continues to lower. Facial hair appears. Eating habits can become sporadic — skipping meals, late-night eating (both sexes).",
+"Nursing assessment: plot height, weight, BMI and growth velocity. Compare with old measurements. Examine all systems including endocrine/neurology. Record timing and sequence of physical milestones and behavioural changes of puberty. Full medical and surgical history. If underweight: take full nutritional history. Check family history of early/delayed puberty."
+]},
+{heading:"Adolescence: Cognitive & Emotional",
+summary:[
+"Piaget: Formal Operational stage (11+ years) — abstract thinking, hypothetical reasoning, scientific reasoning.",
+"Can reason about the future, separate real from possible, use abstract concepts.",
+"Greater information-processing capacity and ability to debate.",
+"Emotional development 10–14: sense of identity develops, may feel awkward about body, focus on self increases, close friendships gain importance.",
+"10–14: realise parents aren't perfect, overt affection declines, occasional rudeness, peers influence clothing/interests.",
+"Emotional development 15–19: firmer sense of identity, increased ability for delayed gratification, emotional steadiness increases, concern for others grows.",
+"The teenage brain: prefrontal cortex still developing — more likely to misread social cues, take risks, act impulsively."
+],
+detailed:[
+"Piaget's Formal Operational stage (11+ years): Abstract thinking develops. Adolescents demonstrate ability to reason realistically about the future. Can separate the real from the possible (present vs future). Thinking illustrates the use of abstract concepts. Greater information-processing capacity. Improvement of existing competencies and acquisition of new abilities. Begin to appreciate art, science, and debate.",
+"The teenage brain: the prefrontal cortex (responsible for decision-making, judgement, impulse control) is the LAST area to fully mature — not complete until mid-20s. This means adolescents are more likely to misread social cues, take risks, make impulsive decisions, and struggle with emotional regulation. They often rely on the amygdala (emotion centre) rather than the prefrontal cortex for decision-making.",
+"Emotional development 10–14 years: sense of identity develops. May feel awkward or strange about themselves and their bodies. Focus on self increases. Ability to use speech to express feelings improves. Close friendships gain importance. Realisation grows that parents are not perfect and have faults. Overt affection toward parents declines. Occasional rudeness with parents occurs. Complaints that parents interfere with independence increase. Friends and peers influence clothing styles and interests. Childish behaviour may return, particularly at times of stress.",
+"Emotional development 15–19 years: independent functioning increases. Firmer and more cohesive sense of personal identity develops. Examination of inner experiences becomes more important (may include writing a blog or diary). Ability for delayed gratification and compromise increases. Ability to think ideas through increases. Engagement with parents declines. Peer relationships remain important. Emotional steadiness increases. Social networks expand and new friendships are formed. Concern for others increases."
+]},
+{heading:"Adolescence: Identity, Sexuality & Risk",
+summary:[
+"Erikson: Identity vs Role Confusion (12–18 years) — most challenging stage for personal identity.",
+"Failure to establish stable identity → role confusion.",
+"Sexual identity exists on a continuum and may vary over time.",
+"Teens acquire most sex information from peers. Sex education should start at primary/intermediate level.",
+"Risk-taking behaviours around sex increase, especially with alcohol/drug use.",
+"HEeADSSS assessment: structured psychosocial interview — Home, Education, Eating, Activities, Drugs, Sexuality, Suicide/self-harm, Safety.",
+"WHO: half of all adult mental health disorders begin by age 14.",
+"Early onset of substance use = higher risk of dependence in adulthood.",
+"Alcohol reduces self-control, increases risky behaviours (unsafe sex, dangerous driving)."
+],
+detailed:[
+"Erikson's Identity vs Role Confusion (12–18 years): This is the most unstable and challenging stage for developing personal identity. Adolescents explore who they are, their values, beliefs, and future goals. Success = cohesive identity. Failure = role confusion — uncertainty about one's place in society.",
+"Sexual development: sexuality given high priority at this stage. Teens acquire most information about sex from their peers (not parents or school). Sex education needs to start at primary/intermediate level. Adolescents need explicit information about sexually transmitted diseases and unplanned pregnancies. More risk-taking behaviours around sex occur, especially associated with drug and alcohol use.",
+"Sexual identity exists on a continuum and may vary over time. Sexual behaviour does not always predict future identity. Sexual identity is NOT fixed and unchanging. Adolescence is a period of exploration.",
+"HEeADSSS Assessment — structured psychosocial interview for adolescents: H = Home (situation, family life, relationships, stability). E = Education/Employment (belonging, relationships, performance, bullying). e = Eating and Exercise (self-care, eating/sleeping patterns). A = Activities and Peer Relationships (social relationships, risk-taking, self-attitudes). D = Drug use/Cigarettes/Alcohol (context of substance use, risk-taking). S = Sexuality (knowledge, experience, gender identity, sexual orientation, practices). S = Suicide/Self-harm/Depression/Mood (mental health risk, coping strategies, support). S = Safety (risk-taking behaviours, environment).",
+"Following HEeADSSS: document developmental stage (early, middle, or late adolescence). Identify cultural specific needs. Summarise findings with the young person. Identify trusted adults. Make appropriate referrals with consent.",
+"WHO statistics: half of all adult mental health disorders begin by age 14. Early identification and intervention are critical for adolescent mental health.",
+"Substance use: early onset of substance use is associated with higher risks of developing dependence in adult life. Young people are disproportionately affected by substance use. Alcohol reduces self-control, increases risky behaviours (unsafe sex, dangerous driving), and is an underlying cause of injuries, violence, and premature deaths.",
+"Globally, there are 43 births per 1000 to girls aged 15–19 years per year, highlighting the importance of sexual health education and access to services."
+]}
+],
+flashcards:[
+{front:"What is the Guthrie test?",back:"Heel-prick blood sample after 48 hours of age.\nScreens for 28+ rare metabolic, endocrine, and genetic conditions.\nExamples: PKU, cystic fibrosis, congenital hypothyroidism."},
+{front:"When does newborn hearing screening occur in NZ?",back:"At 4 weeks of age.\nFirst 6 months are critical for learning communication."},
+{front:"When do fontanelles close?",back:"Posterior: 1–2 months\nAnterior: 7–19 months\nSunken = dehydration\nBulging = raised intracranial pressure"},
+{front:"What reflex helps infants locate the nipple?",back:"The rooting reflex — infant turns head toward stimulus near the cheek."},
+{front:"What is visuomotor development?",back:"A combination of perceptual (visual) and fine motor development.\nCoordinating what you see with hand movements."},
+{front:"When does the social smile appear?",back:"At approximately 6 weeks of age."},
+{front:"What is conservation (Piaget)?",back:"Understanding that quantity remains the same despite changes in appearance.\nE.g., liquid poured from a short wide glass to a tall narrow glass is still the same amount.\nDevelops in Concrete Operational stage (7–11 years)."},
+{front:"What parenting style values compliance with non-negotiable standards?",back:"Authoritarian parenting.\n(vs Authoritative = firm + warm\nvs Permissive = few rules\nvs Neglectful = uninvolved)"},
+{front:"What is normal for a 4-year-old re: real vs pretend?",back:"4-year-olds STRUGGLE to distinguish real from pretend — this is NORMAL development.\n5-year-olds CAN tell the difference."},
+{front:"What language skill is expected at 5 years?",back:"Uses future tense ('Grandma will be here')\nSays first and last name\nSpeaks very clearly\nTells simple stories using full sentences"},
+{front:"What is the B4 School Check?",back:"A health check at 4 years of age.\nAssesses school readiness and identifies health needs early.\nPart of the Well Child/Tamariki Ora programme."},
+{front:"First sign of puberty in boys?",back:"Testicular enlargement.\n(NOT voice deepening, facial hair, or height increase — these come later.)"},
+{front:"WHO: when do half of mental health disorders begin?",back:"By age 14.\nEarly identification and intervention are critical."},
+{front:"What is the preoperational stage characterised by?",back:"Age 2–7 years.\nLanguage and symbolic thinking.\nEgocentrism (can't see others' viewpoints).\nCentration (focus on one aspect).\nTransductive reasoning.\nCannot classify using various aspects."},
+{front:"Puberty onset: girls vs boys?",back:"Girls: 8–14 years (typical 9–12)\nBoys: 9–14 years\nFirst sign in boys: testicular enlargement\nFirst sign in girls: breast budding"},
+{front:"What does SKIP say children need?",back:"One of the six things: Love and warmth."},
+{front:"Physical skills expected at 4 years?",back:"Hopping and standing on one foot for 2 seconds.\nDrawing a person with 2–4 body parts.\nUsing scissors."},
+{front:"When does the pincer grip emerge?",back:"9–10 months.\nAbility to pick up small objects between thumb and forefinger."},
+{front:"What is HEeADSSS?",back:"Structured psychosocial assessment for adolescents:\nH = Home\nE = Education/Employment\ne = Eating/Exercise\nA = Activities & Peer Relationships\nD = Drugs/Cigarettes/Alcohol\nS = Sexuality\nS = Suicide/Self-harm/Depression\nS = Safety"},
+{front:"Physical development 10–14 years (Girls)?",back:"Body fat increases\nBreasts begin to enlarge\nMenstrual periods begin (menarche)\nHips widen"},
+{front:"Physical development 10–14 years (Boys)?",back:"Testicles and penis grow (first sign = testicular enlargement)\nVoice deepens\nIncrease in muscle mass"},
+{front:"Physical development 15–19 years?",back:"Girls: usually reach full physical development\nBoys: reach close to full development\nFacial hair appears (boys)\nEating habits may become sporadic"},
+{front:"What is precocious puberty?",back:"Onset of secondary sexual characteristics:\n• Before age 8 in girls\n• Before age 9 in boys\n5× more common in girls\nUsually benign in girls\nPathological in ~50% of boys"},
+{front:"Emotional development 10–14 years?",back:"Sense of identity develops\nMay feel awkward about body\nFocus on self increases\nClose friendships gain importance\nRealise parents aren't perfect\nOvert affection to parents declines\nPeers influence clothing/interests"},
+{front:"Emotional development 15–19 years?",back:"Firmer sense of personal identity\nAbility for delayed gratification increases\nEmotional steadiness increases\nSocial networks expand\nConcern for others grows\nEngagement with parents declines"},
+{front:"Why is the teenage brain different?",back:"Prefrontal cortex (decision-making, impulse control) is the LAST area to mature — not complete until mid-20s.\nTeens rely more on amygdala (emotion centre).\n→ More likely to misread social cues, take risks, act impulsively."},
+{front:"Tanner stages?",back:"5 stages (P1–P5) from childhood to full sexual maturity.\nDescribe progression of external genitalia and sexual hair development.\nSeparate staging for males and females.\nMean age: 10.5 years girls, 11.5–12 years boys."},
+{front:"Key adolescent risk factors?",back:"Substance use (earlier onset = higher dependence risk)\nAlcohol → reduces self-control, risky behaviours\nUnsafe sex (43 births per 1000 girls aged 15–19 globally)\nMental health (50% of disorders begin by age 14)\nRisk-taking behaviours due to developing prefrontal cortex"}
+],
+questions:[
+{q:"Which developmental stage of Erikson's theory relates to a child that is 2 years old?",options:["Initiative vs Guilt","Trust vs Mistrust","Industry vs Inferiority","Autonomy vs Shame"],answer:3,explanation:"A 2-year-old falls in Erikson's Autonomy vs Shame and Doubt stage (1–3 years). The child is developing independence and personal control."},
+{q:"A significant lag in gross motor, fine motor, visuomotor coordination, language or social skills is known as:",options:["Incomplete development","Developmental delay","Developmental lag","Normal development"],answer:1,explanation:"Developmental delay is the clinical term for a significant lag in one or more areas of development compared to age-appropriate expectations."},
+{q:"At what age is 20/20 vision completely developed?",options:["12 months","3 years","4 years","6 months"],answer:3,explanation:"Visual acuity reaches functional maturity by approximately 6 months of age, when the visual system becomes sufficiently developed for near-adult clarity."},
+{q:"What is visuomotor development?",options:["A combination of gross and fine motor skills","A combination of perceptual and fine motor development","A combination of verbal and motor skills","The ability to copy gross motor tasks"],answer:1,explanation:"Visuomotor development is the combination of perceptual (visual) and fine motor development — coordinating what you see with precise hand movements."},
+{q:"At the age of 5, it is expected that what physical development has taken place?",options:["Handedness is established","Beginning to lose baby teeth","Bladder and bowel control","All of these"],answer:3,explanation:"By age 5, handedness is established, bladder and bowel control is achieved, and some children begin losing baby teeth (typically starts 5–6). All of these are expected."},
+{q:"During the preoperational stage, which of the following is NOT true?",options:["Classify objects using various aspects","If two unrelated incidents happen in succession, one is assumed to have caused the other","Size is distinguished by either height or width","Cannot solve problems in their mind"],answer:0,explanation:"Classifying objects using various aspects is a CONCRETE OPERATIONAL skill (7–11 years), NOT preoperational. Preoperational children can only focus on one dimension at a time (centration)."},
+{q:"Which of the following is an example of conservation?",options:["A narrow tall glass has the same amount of liquid as a wide short glass","Nurturing the relationship between child and parent","That a large ball and a small ball are the same thing","Taking away or adding items to a set"],answer:0,explanation:"Conservation = understanding that quantity remains the same despite changes in appearance. A narrow tall glass and a wide short glass can hold the same amount of liquid."},
+{q:"On average, at what age do children begin to use simple sentences of 2 to 3 words?",options:["2 years","3 years","20 months","16 months"],answer:0,explanation:"By 2 years (24 months), children typically combine 2–3 words into simple sentences. Vocabulary expands rapidly during this period."},
+{q:"At what age do most children begin to speak their first words?",options:["4 months","12 months","18 months","24 months"],answer:1,explanation:"First words typically appear at approximately 12 months. By 12–15 months, children use 2–3 words. By 15–18 months they have several single words."},
+{q:"When does the true social smile appear?",options:["18 weeks","4 weeks","12 weeks","6 weeks"],answer:3,explanation:"The true social smile — smiling in response to a human face or voice — appears at approximately 6 weeks of age."},
+{q:"Children play for fun, learning and...",options:["physical alignment","social graces","emotional release","cognitive dissonance"],answer:2,explanation:"Children play for fun, learning, and emotional release. Play provides a safe outlet for children to express and process emotions."},
+{q:"Parents who value compliance and set non-negotiable standards are displaying which parenting style?",options:["Permissive","Authoritarian","Neglectful","Authoritative"],answer:1,explanation:"Authoritarian parenting values compliance with strict, non-negotiable rules. Authoritative is firm but warm. Permissive has few rules. Neglectful is uninvolved."},
+{q:"When does human development begin?",options:["At conception","At birth","At the embryonic stage","At implantation"],answer:0,explanation:"Human development begins at conception — when genetic material from both parents fuses to form a zygote."},
+{q:"What is formed immediately after the genetic material from both parents fuses?",options:["Zygote","Embryo","Morula","Blastocyst"],answer:0,explanation:"A zygote is formed immediately when sperm and egg genetic material fuse. It then divides to become a morula, then blastocyst, then embryo."},
+{q:"At what gestation is the embryo considered 'recognisable as human'?",options:["10 weeks","6 weeks","4 weeks","8 weeks"],answer:3,explanation:"By 8 weeks gestation (end of embryonic period), the embryo is recognisable as human — all major organs have begun forming and basic body structures are visible."},
+{q:"What is the primary function of the placenta?",options:["Providing oxygen and nutrients","Regulating fetal movement","Producing amniotic fluid","Forming the neural tube"],answer:0,explanation:"The placenta provides oxygen and nutrients to the foetus. It acts as a life-support system connecting fetal and maternal circulations via the umbilical cord."},
+{q:"Which maternal factor is considered a teratogen?",options:["Balanced diet","Moderate exercise","Smoking","Adequate sleep"],answer:2,explanation:"Smoking is a teratogen — an agent that can cause abnormal fetal development. Other teratogens include alcohol, drugs, radiation, and certain viruses."},
+{q:"Which newborn reflex helps the infant locate the nipple?",options:["Babinski","Moro","Stepping","Rooting"],answer:3,explanation:"The rooting reflex causes the infant to turn their head toward a stimulus near the cheek, helping them locate the nipple for feeding."},
+{q:"What is the purpose of the Guthrie test?",options:["Detect metabolic disorders","Assess hearing","Measure bilirubin","Check hip stability"],answer:0,explanation:"The Guthrie test (heel prick) screens for 28+ rare but serious metabolic, endocrine, and genetic conditions. It is performed after 48 hours of age."},
+{q:"Newborn hearing screening should be performed at:",options:["Birth","3 months","6 months","4 weeks"],answer:3,explanation:"In New Zealand, newborn hearing screening should be performed at 4 weeks of age. The first 6 months are critical for learning communication."},
+{q:"The posterior fontanelle usually closes by:",options:["Birth","1–2 months","6 months","12 months"],answer:1,explanation:"The posterior fontanelle (back of head) usually closes by 1–2 months of age. The anterior fontanelle (top of head) closes between 7–19 months."},
+{q:"Which Piagetian concept develops during infancy (0–12 months)?",options:["Conservation","Object permanence","Hypothetical thinking","Abstract reasoning"],answer:1,explanation:"Object permanence — understanding that objects continue to exist even when not visible — develops during Piaget's sensorimotor stage (0–2 years)."},
+{q:"According to Erikson, the psychosocial task of infancy is:",options:["Initiative vs guilt","Autonomy vs shame","Trust vs mistrust","Industry vs inferiority"],answer:2,explanation:"Trust vs Mistrust is Erikson's first stage (birth–18 months). Infants must learn whether the world is safe through consistent, loving care."},
+{q:"At what age does the pincer grip typically emerge?",options:["3–4 months","9–10 months","12 months","6 months"],answer:1,explanation:"The pincer grip (picking up small objects between thumb and forefinger) typically emerges at 9–10 months."},
+{q:"Which gross motor skill is expected by 18–24 months?",options:["Crawling","Sitting unsupported","Standing on one foot for 10 seconds","Walking backwards and up steps"],answer:3,explanation:"Walking backwards and up steps is expected by 18–24 months. Crawling is 8–12 months. Sitting unsupported is 6–7 months. Standing on one foot for 10 seconds is much later."},
+{q:"Which behaviour is expected in socio-emotional development at 8–12 months?",options:["Shy or anxious with strangers","Enjoys mirror images","Social smile","Plays simple games with rules"],answer:0,explanation:"Stranger anxiety — being shy or anxious around unfamiliar people — typically develops at 8–12 months as infants form strong attachments to caregivers."},
+{q:"Which milestone is typical for a 12–15-month-old toddler?",options:["Rides a tricycle","Uses 2–3 words","Copies a circle","Names body parts"],answer:1,explanation:"At 12–15 months, toddlers typically use 2–3 simple words. Riding a tricycle is 36 months. Copying a circle is 36 months."},
+{q:"According to Erikson, the key psychosocial task for 3–5-year-olds is:",options:["Initiative vs guilt","Autonomy vs shame","Trust vs mistrust","Industry vs inferiority"],answer:0,explanation:"Initiative vs Guilt (3–5 years): preschoolers assert power, plan activities, initiate play, and ask many questions. They develop initiative through exploration."},
+{q:"At what age do children typically identify gender?",options:["2½ years","12 months","6 years","4 years"],answer:0,explanation:"Gender identification begins at approximately 2½ years (around 2.5 years) with self-recognition of gender. By 3–5 years they identify others' gender."},
+{q:"Which physical skill is expected at 4 years of age?",options:["Standing on one foot for 10 seconds","Hopping and standing on one foot for 2 seconds","Skipping","Doing a somersault"],answer:1,explanation:"At 4 years, children can hop and stand on one foot for approximately 2 seconds. Standing for 10 seconds comes later. Skipping develops around 5–6 years."},
+{q:"A 4-year-old who draws a person with 2–4 body parts is showing development in which domain?",options:["Moral","Emotional","Cognitive","Social"],answer:2,explanation:"Drawing a person with body parts demonstrates cognitive development — the child's ability to mentally represent and symbolise the human form."},
+{q:"Which language skill is expected at 5 years?",options:["Uses 'he' and 'she' correctly","Says first and last name","Sings simple songs","Uses future tense"],answer:3,explanation:"Using future tense (e.g., 'Grandma will be here') is expected at 5 years. Using 'he'/'she' correctly and singing songs are 4-year-old skills. Saying first and last name can be at 4–5."},
+{q:"A 4-year-old who cannot tell what is real and what is make-believe is showing:",options:["Poor emotional regulation","Normal development","Advanced imagination","Delayed cognition"],answer:1,explanation:"This is NORMAL development. The lecture notes state that 4-year-olds 'struggle to distinguish between what is real and what is pretend.' By age 5, they CAN tell the difference."},
+{q:"According to SKIP, which of the following is one of the six things children need?",options:["Academic pressure","Strict discipline","Love and warmth","Early independence"],answer:2,explanation:"SKIP (Strategies with Kids, Information for Parents) identifies love and warmth as one of the six essential things children need for healthy development."},
+{q:"What is the purpose of the B4 School Check?",options:["To test academic skills","To assess school readiness and identify health needs early","To evaluate parenting styles","To diagnose learning disabilities"],answer:1,explanation:"The B4 School Check at 4 years assesses school readiness and identifies health needs early. It is part of NZ's Well Child/Tamariki Ora programme."},
+{q:"According to Piaget, children in middle childhood think:",options:["Logically with concrete objects","Symbolically only","Abstractly and hypothetically","Egocentrically"],answer:0,explanation:"Middle childhood corresponds to Piaget's Concrete Operational stage (7–11 years) — children can think logically about concrete objects but not yet abstractly."},
+{q:"Erikson's stage for middle childhood (6–11 years) is:",options:["Identity vs confusion","Initiative vs guilt","Industry vs inferiority","Autonomy vs shame"],answer:2,explanation:"Industry vs Inferiority (6–11 years): children build competence through learning and are recognised for efforts. Initiative vs Guilt is preschool (3–5)."},
+{q:"During middle childhood, children become more:",options:["Anxious about separation","Focused only on family relationships","Dependent on parents","Independent and proud of this"],answer:3,explanation:"During middle childhood, children become increasingly independent and proud of their growing autonomy. They take on more responsibility and develop individual thinking."},
+{q:"Peer relationships in middle childhood typically become:",options:["Highly conflict-driven","More selective and stable","Based only on proximity","Less important than family"],answer:1,explanation:"Peer relationships shift from convenience-based to selective (based on common interests) and become more stable, with less conflict due to improved social skills."},
+{q:"Children aged 6–8 years typically show which physical change?",options:["Facial hair development","Rapid growth spurt","Pubertal changes","Slower growth of 5–6 cm per year"],answer:3,explanation:"6–8 year olds show slower growth of approximately 5–6 cm and 3.5 kg per year. Pubertal changes begin later at 9–12 years."},
+{q:"Puberty typically begins for girls around:",options:["9–12 years","12–15 years","5–7 years","7–9 years"],answer:0,explanation:"Puberty in girls typically begins around 9–12 years. The lecture notes state hormone production starts 'earlier in girls (9–12) boys (11–14)'."},
+{q:"Which emotional change is common in 9–12-year-olds?",options:["No interest in peers","Strong attachment to parents only","Limited emotional awareness","Increased self-consciousness"],answer:3,explanation:"Increased self-consciousness is common in 9–12 year olds as they become more aware of others' perceptions and develop a stronger sense of self."},
+{q:"Which statement best describes moral development in 9–12-year-olds?",options:["Motivated by social approval","Unable to understand fairness","Rely solely on parental rules","Focused only on personal reward"],answer:0,explanation:"9–12 year olds shift from 'what's in it for me' to 'what will others think' — they become motivated by social approval and wanting to meet the expectations of people close to them."},
+{q:"Which social change is typical in middle childhood?",options:["Increased importance of peer relationships","No interest in comparing to others","Strong preference for solitary play","Difficulty forming friendships"],answer:0,explanation:"In middle childhood, peer relationships become increasingly important. Children develop positive friendships, become more selective, and experience less conflict."},
+{q:"Which cognitive ability improves significantly between 9–12 years?",options:["Magical thinking","Abstract thought begins to emerge","Egocentrism","Inability to plan ahead"],answer:1,explanation:"Between 9–12 years, abstract thought begins to emerge. Children develop increasing capability for abstract thinking and social conscience, and understand complex issues."},
+{q:"Which emotional pattern is common in 9–12-year-olds?",options:["No interest in privacy","Limited awareness of relationships","Stable self-esteem","Mood swings and desire for independence"],answer:3,explanation:"9–12 year olds commonly experience mood swings and an increasing desire for independence as they approach adolescence and undergo hormonal changes."},
+{q:"According to Piaget, which stage of cognitive development occurs in adolescence?",options:["Formal operational","Concrete operational","Sensorimotor","Pre-operational"],answer:0,explanation:"The Formal Operational stage (11+ years) occurs in adolescence. It is characterised by abstract reasoning, hypothetical thinking, and scientific reasoning."},
+{q:"Which ability is characteristic of formal operational thinking?",options:["Magical thinking","Only concrete problem-solving","Hypothetical reasoning","Egocentric thought"],answer:2,explanation:"Hypothetical reasoning — the ability to think about possibilities and 'what if' scenarios — is characteristic of formal operational thinking (11+ years)."},
+{q:"Erikson's psychosocial stage for adolescence is:",options:["Intimacy vs isolation","Initiative vs guilt","Autonomy vs shame","Identity vs role confusion"],answer:3,explanation:"Identity vs Role Confusion (12–18 years): adolescents explore who they are and develop personal identity. This is the most challenging stage for identity development."},
+{q:"Failure to establish a stable identity during adolescence may lead to:",options:["Guilt","Role confusion","Mistrust","Inferiority"],answer:1,explanation:"Failure to establish identity during Erikson's Identity vs Role Confusion stage leads to role confusion — uncertainty about one's place in society and personal identity."},
+{q:"Which statement about adolescent sexual identity is correct?",options:["Adolescents rarely explore sexuality","Sexual behaviour always predicts future identity","Sexual identity is fixed and unchanging","Sexual identity exists on a continuum and may vary over time"],answer:3,explanation:"Sexual identity exists on a continuum and may vary over time. Adolescence is a period of exploration, and sexual behaviour does not always predict future identity."},
+{q:"Which behaviour is more likely during adolescence due to brain development?",options:["Misreading social cues","Careful decision-making","Low risk-taking","Strong impulse control"],answer:0,explanation:"The adolescent prefrontal cortex is still developing, making misreading social cues more likely. This area controls decision-making and impulse control, which are still maturing."},
+{q:"Which physical change typically occurs between ages 10–14?",options:["Menarche in girls","Facial hair in boys","Full physical maturity in boys","Peak bone density"],answer:0,explanation:"Menarche (first menstrual period) in girls typically occurs between 10–14 years. Facial hair in boys appears later (15–19 years). Full physical maturity in boys is later still."},
+{q:"Puberty usually begins at what age range for boys?",options:["8–10 years","9–14 years","5–8 years","14–17 years"],answer:1,explanation:"Puberty in boys typically begins between 9–14 years. The lecture states onset 'occurs between 9 and 14 yrs in boys.'"},
+{q:"What is the first sign of puberty in boys?",options:["Rapid height increase","Testicular enlargement","Voice deepening","Facial hair growth"],answer:1,explanation:"Testicular enlargement is the first sign of puberty in boys. Voice deepening, facial hair, and height increase are later developments."},
+{q:"According to WHO, half of all adult mental health disorders begin by age:",options:["18","10","14","12"],answer:2,explanation:"According to the World Health Organisation, half of all adult mental health disorders begin by age 14. This highlights the importance of early identification and intervention."}
+]}
+];
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+const SRS_KEY="srs_lq1_";
+function loadSrs(id){try{return JSON.parse(localStorage.getItem(SRS_KEY+id));}catch{return null;}}
+function saveSrs(id,d){try{localStorage.setItem(SRS_KEY+id,JSON.stringify(d));}catch{}}
+function initSrs(id,n){const e=loadSrs(id);if(e&&e.length===n)return e;return Array.from({length:n},(_,i)=>({index:i,box:0,lastSeen:0,correctStreak:0}));}
+function getDue(d){const now=Date.now(),iv=[0,6e4,3e5,864e5];return d.filter(c=>now-c.lastSeen>=iv[c.box]).sort((a,b)=>a.box-b.box||a.lastSeen-b.lastSeen);}
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+
+// ═══════════════════════════════════════════════
+// STYLES
+// ═══════════════════════════════════════════════
+const S={
+app:{fontFamily:"'Outfit',sans-serif",minHeight:"100vh",background:"var(--bg)",color:"var(--text)"},
+box:{maxWidth:720,margin:"0 auto",padding:"20px 16px"},
+themeBtn:{position:"fixed",top:16,right:16,zIndex:999,background:"var(--surface)",border:"2px solid var(--border)",borderRadius:12,padding:"8px 14px",fontSize:"1.1rem",boxShadow:"var(--shadow)",color:"var(--text)"},
+heroWrap:{textAlign:"center",padding:"40px 0 32px"},heroTag:{display:"inline-block",background:"var(--border)",color:"var(--text-secondary)",padding:"4px 14px",borderRadius:20,fontSize:"0.8rem",fontWeight:500,letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:12},heroH:{fontFamily:"'DM Serif Display',serif",fontSize:"2.8rem",fontWeight:400,lineHeight:1.1,marginBottom:8},heroP:{color:"var(--text-secondary)",fontSize:"1.05rem",fontWeight:300},
+card:{background:"var(--surface)",borderRadius:16,padding:28,boxShadow:"var(--shadow)",marginBottom:20},icon:{fontSize:"2rem",marginBottom:8},cardT:{fontFamily:"'DM Serif Display',serif",fontSize:"1.6rem",fontWeight:400,marginBottom:4},cardS:{color:"var(--text-secondary)",fontSize:"0.9rem",marginBottom:16},
+pills:{display:"flex",gap:8,marginBottom:20,flexWrap:"wrap"},pill:{background:"var(--bg)",padding:"4px 12px",borderRadius:20,fontSize:"0.78rem",color:"var(--text-secondary)",fontWeight:500},
+acts:{display:"flex",gap:8},bp:{color:"#fff",padding:"12px 24px",borderRadius:10,fontSize:"0.9rem",fontWeight:600,flex:1,textAlign:"center"},bs:{background:"transparent",border:"2px solid",padding:"12px 24px",borderRadius:10,fontSize:"0.9rem",fontWeight:600,flex:1,textAlign:"center"},bf:{padding:"12px 24px",borderRadius:10,fontSize:"0.9rem",fontWeight:600,flex:1,textAlign:"center",border:"none"},
+nav:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20},back:{background:"var(--surface)",padding:"8px 16px",borderRadius:8,fontSize:"0.85rem",color:"var(--text-secondary)",fontWeight:500,boxShadow:"var(--shadow)"},
+hdr:{display:"flex",alignItems:"center",gap:16,marginBottom:24},hdrT:{fontFamily:"'DM Serif Display',serif",fontSize:"2rem",fontWeight:400},hdrS:{color:"var(--text-secondary)",fontSize:"0.9rem"},
+tabs:{display:"flex",flexWrap:"wrap",gap:6,marginBottom:16},tab:{padding:"8px 16px",borderRadius:8,fontSize:"0.8rem",whiteSpace:"nowrap"},
+dtRow:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12},dtToggle:{display:"inline-flex",borderRadius:8,overflow:"hidden",border:"2px solid var(--border)"},dtBtn:{padding:"6px 16px",fontSize:"0.8rem",fontWeight:600,color:"var(--text-secondary)",background:"transparent"},dtActive:{background:"var(--border)",color:"var(--text)"},
+noteBox:{background:"var(--surface)",borderRadius:16,padding:28,boxShadow:"var(--shadow)",marginBottom:20,maxHeight:"60vh",overflowY:"auto"},noteH:{fontFamily:"'DM Serif Display',serif",fontSize:"1.4rem",fontWeight:400,marginBottom:20},noteR:{display:"flex",gap:14,marginBottom:18,alignItems:"flex-start"},noteM:{minWidth:28,height:28,borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.75rem",fontWeight:700,marginTop:2},noteT:{fontSize:"0.92rem",lineHeight:1.7,color:"var(--text)"},
+arrows:{display:"flex",justifyContent:"space-between",alignItems:"center"},arw:{background:"var(--surface)",padding:"10px 20px",borderRadius:8,fontSize:"0.85rem",color:"var(--text-secondary)",fontWeight:500,boxShadow:"var(--shadow)"},cnt:{color:"var(--text-secondary)",fontSize:"0.85rem",fontWeight:500},
+srsRow:{display:"flex",gap:8,marginBottom:20},srsStat:{background:"var(--surface)",borderRadius:12,padding:"12px 16px",textAlign:"center",flex:1,boxShadow:"var(--shadow)"},srsNum:{fontSize:"1.4rem",fontWeight:700},srsLbl:{fontSize:"0.7rem",color:"var(--text-secondary)",fontWeight:500,textTransform:"uppercase",letterSpacing:"0.05em",marginTop:2},
+fc:{background:"var(--surface)",borderRadius:16,padding:32,boxShadow:"var(--shadow)",border:"2px solid var(--border)",minHeight:220,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16,userSelect:"none",cursor:"pointer"},fcIn:{textAlign:"center",width:"100%"},fcLbl:{fontSize:"0.75rem",fontWeight:600,textTransform:"uppercase",letterSpacing:"0.08em",color:"var(--text-secondary)",marginBottom:16},fcTxt:{fontSize:"1.1rem",lineHeight:1.7,color:"var(--text)"},fcHint:{marginTop:20,fontSize:"0.8rem",color:"var(--text-secondary)"},
+rRow:{display:"flex",gap:12},rMiss:{flex:1,padding:14,borderRadius:12,fontSize:"0.95rem",fontWeight:600,background:"var(--exp-no-bg)",color:"var(--exp-no-text)",border:"none"},rGot:{flex:1,padding:14,borderRadius:12,fontSize:"0.95rem",fontWeight:600,color:"#fff",border:"none"},
+done:{background:"var(--surface)",borderRadius:16,padding:32,boxShadow:"var(--shadow)",textAlign:"center"},doneT:{fontFamily:"'DM Serif Display',serif",fontSize:"1.5rem",fontWeight:400,marginBottom:12},
+qCnt:{color:"var(--text-secondary)",fontSize:"0.9rem",fontWeight:500},pTrack:{height:6,background:"var(--border)",borderRadius:3,marginBottom:20,overflow:"hidden"},pFill:{height:"100%",borderRadius:3,transition:"width 0.4s ease"},
+qCard:{background:"var(--surface)",borderRadius:16,padding:28,boxShadow:"var(--shadow)"},qTxt:{fontSize:"1.1rem",fontWeight:500,lineHeight:1.6,marginBottom:24,color:"var(--text)"},
+opts:{display:"flex",flexDirection:"column",gap:10},opt:{display:"flex",alignItems:"center",gap:12,padding:"14px 16px",borderRadius:12,border:"2px solid var(--border)",background:"var(--bg)",textAlign:"left",fontSize:"0.9rem",color:"var(--text)"},optOk:{border:"2px solid #4CAF50",background:"var(--exp-ok-bg)",color:"var(--exp-ok-text)"},optNo:{border:"2px solid #E53935",background:"var(--exp-no-bg)",color:"var(--exp-no-text)"},optL:{width:30,height:30,borderRadius:8,background:"var(--border)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:"0.8rem",flexShrink:0,color:"var(--text)"},optT:{flex:1,lineHeight:1.5},chk:{color:"#4CAF50",fontWeight:700,fontSize:"1.1rem"},cross:{color:"#E53935",fontWeight:700,fontSize:"1.1rem"},
+expBox:{marginTop:20,padding:18,borderRadius:12,borderLeft:"4px solid"},
+resCard:{background:"var(--surface)",borderRadius:16,padding:32,boxShadow:"var(--shadow)",textAlign:"center"},resT:{fontFamily:"'DM Serif Display',serif",fontSize:"1.8rem",fontWeight:400,marginBottom:24},sCirc:{position:"relative",width:120,height:120,margin:"0 auto 16px"},sOver:{position:"absolute",top:0,left:0,width:"100%",height:"100%",display:"flex",alignItems:"center",justifyContent:"center"},sNum:{fontSize:"1.8rem",fontWeight:700},sDetail:{fontSize:"1rem",color:"var(--text-secondary)",marginBottom:8},sMsg:{fontSize:"1.05rem",marginBottom:24,fontWeight:500},
+resActs:{display:"flex",gap:12,justifyContent:"center",marginBottom:20},revTog:{background:"none",fontSize:"0.9rem",fontWeight:600,padding:"8px 16px"},revList:{marginTop:20,textAlign:"left",display:"flex",flexDirection:"column",gap:16},revItem:{background:"var(--review-bg)",borderRadius:12,padding:18},revQ:{display:"flex",gap:10,alignItems:"flex-start",marginBottom:8},revBadge:{padding:"2px 10px",borderRadius:6,fontSize:"0.78rem",fontWeight:700,whiteSpace:"nowrap",flexShrink:0},revQT:{fontSize:"0.9rem",fontWeight:500,lineHeight:1.5},revA:{marginBottom:8,paddingLeft:52},revE:{fontSize:"0.85rem",color:"var(--text-secondary)",lineHeight:1.6,paddingLeft:52},
+foot:{textAlign:"center",padding:"32px 0",borderTop:"1px solid var(--border)",marginTop:32},footT:{color:"var(--text-secondary)",fontSize:"0.85rem"}
+};
+
+function ProgressRing({percent,size=80,stroke=6,color}){const r=(size-stroke)/2,c=2*Math.PI*r,o=c-(percent/100)*c;return <svg width={size} height={size} style={{transform:"rotate(-90deg)"}}><circle cx={size/2} cy={size/2} r={r} fill="none" stroke="var(--border)" strokeWidth={stroke}/><circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeDasharray={c} strokeDashoffset={o} strokeLinecap="round" style={{transition:"stroke-dashoffset 0.8s ease"}}/></svg>;}
+
+function HomeView({topics,onStudy,onFlash,onQuiz}){return <div style={S.box}><header style={S.heroWrap}><div style={S.heroTag}>Foundation of Nursing</div><h1 style={S.heroH}>Lifespan Quiz 1</h1><p style={S.heroP}>Review notes, drill flashcards, or test yourself</p></header>{topics.map(t=><div key={t.id} style={{...S.card,borderTop:`4px solid ${t.color}`}}><div style={S.icon}>{t.icon}</div><h2 style={S.cardT}>{t.title}</h2><p style={S.cardS}>{t.subtitle}</p><div style={S.pills}><span style={S.pill}>{t.notes.length} sections</span><span style={S.pill}>{(t.flashcards||[]).length} cards</span><span style={S.pill}>{t.questions.length} questions</span></div><div style={S.acts}><button style={{...S.bp,background:t.color}} onClick={()=>onStudy(t)}>📖 Notes</button><button style={{...S.bf,background:t.accentLight,color:t.color}} onClick={()=>onFlash(t)}>🃏 Cards</button><button style={{...S.bs,color:t.color,borderColor:t.color}} onClick={()=>onQuiz(t)}>✏️ Quiz</button></div></div>)}<footer style={S.foot}><p style={S.footT}>Built from your Canvas practice quizzes & lecture slides</p></footer></div>;}
+
+function StudyView({topic,onBack,onQuiz}){const [sec,setSec]=useState(0);const [detail,setDetail]=useState(false);const ref=useRef(null);useEffect(()=>{if(ref.current)ref.current.scrollTo({top:0,behavior:"smooth"});},[sec,detail]);const n=topic.notes[sec],content=detail?(n.detailed||n.summary):n.summary;return <div style={S.box}><nav style={S.nav}><button onClick={onBack} style={S.back}>← Back</button><button onClick={onQuiz} style={{...S.bp,background:topic.color,padding:"8px 20px",fontSize:"0.85rem",flex:"none"}}>Take Quiz →</button></nav><div style={S.hdr}><span style={{fontSize:"2.5rem"}}>{topic.icon}</span><div><h1 style={S.hdrT}>{topic.title}</h1><p style={S.hdrS}>{topic.subtitle}</p></div></div><div style={S.tabs}>{topic.notes.map((x,i)=><button key={i} onClick={()=>setSec(i)} style={{...S.tab,background:i===sec?topic.color:"transparent",color:i===sec?"#fff":"var(--text-secondary)",fontWeight:i===sec?600:400}}>{x.heading}</button>)}</div><div style={S.dtRow}><div style={S.dtToggle}><button onClick={()=>setDetail(false)} style={{...S.dtBtn,...(!detail?S.dtActive:{})}}> Summary</button><button onClick={()=>setDetail(true)} style={{...S.dtBtn,...(detail?S.dtActive:{})}}>Detailed</button></div><span style={{fontSize:"0.78rem",color:"var(--text-secondary)"}}>{content.length} points</span></div><div ref={ref} style={S.noteBox}><h2 style={{...S.noteH,color:topic.color}}>{n.heading}</h2>{content.map((p,i)=><div key={i} style={S.noteR}><div style={{...S.noteM,background:topic.accentLight,color:topic.color}}>{i+1}</div><p style={S.noteT}>{p}</p></div>)}</div><div style={S.arrows}><button disabled={sec===0} onClick={()=>setSec(sec-1)} style={{...S.arw,opacity:sec===0?0.3:1}}>← Previous</button><span style={S.cnt}>{sec+1}/{topic.notes.length}</span>{sec<topic.notes.length-1?<button onClick={()=>setSec(sec+1)} style={S.arw}>Next →</button>:<button onClick={onQuiz} style={{...S.bp,background:topic.color,padding:"10px 24px",flex:"none"}}>Take Quiz →</button>}</div></div>;}
+
+const BOX_L=["New","Learning","Reviewing","Mastered"],BOX_C=["#78909C","#F57C00","#1565C0","#2E7D32"];
+function FlashView({topic,onBack}){const cards=topic.flashcards||[];const [srs,setSrs]=useState(()=>initSrs(topic.id,cards.length));const [due,setDue]=useState([]);const [ci,setCi]=useState(0);const [flip,setFlip]=useState(false);const [done,setDone]=useState(false);const [stats,setStats]=useState({seen:0,got:0,miss:0});useEffect(()=>{const d=getDue(srs);if(!d.length)setDone(true);else{setDue(d);setCi(0);setFlip(false);}},[]);const cur=due[ci],cc=cur?cards[cur.index]:null;const bc=[0,0,0,0];srs.forEach(c=>bc[c.box]++);const rate=ok=>{const u=[...srs],c={...u[cur.index]};c.lastSeen=Date.now();if(ok){c.correctStreak++;c.box=Math.min(c.box+1,3);}else{c.correctStreak=0;c.box=Math.max(c.box-1,0);}u[cur.index]=c;setSrs(u);saveSrs(topic.id,u);setStats(p=>({seen:p.seen+1,got:ok?p.got+1:p.got,miss:ok?p.miss:p.miss+1}));if(ci+1>=due.length)setDone(true);else{setCi(ci+1);setFlip(false);}};const reset=()=>{const f=Array.from({length:cards.length},(_,i)=>({index:i,box:0,lastSeen:0,correctStreak:0}));setSrs(f);saveSrs(topic.id,f);setDue(getDue(f));setCi(0);setFlip(false);setDone(false);setStats({seen:0,got:0,miss:0});};return <div style={S.box}><nav style={S.nav}><button onClick={onBack} style={S.back}>← Back</button><span style={S.qCnt}>🃏 Flashcards</span></nav><div style={S.hdr}><span style={{fontSize:"2.5rem"}}>{topic.icon}</span><div><h1 style={S.hdrT}>{topic.title}</h1><p style={S.hdrS}>{cards.length} cards · Spaced repetition</p></div></div><div style={S.srsRow}>{BOX_L.map((l,i)=><div key={i} style={S.srsStat}><div style={{...S.srsNum,color:BOX_C[i]}}>{bc[i]}</div><div style={S.srsLbl}>{l}</div></div>)}</div>{done?<div style={S.done}>{stats.seen>0?<><div style={{fontSize:"2.5rem",marginBottom:12}}>🎉</div><h2 style={S.doneT}>Session Complete</h2><p style={{fontSize:"0.95rem",marginBottom:8,color:"var(--text)"}}>Reviewed: <strong>{stats.seen}</strong> · Got it: <strong style={{color:"#4CAF50"}}>{stats.got}</strong> · Needs work: <strong style={{color:"#E53935"}}>{stats.miss}</strong></p><p style={{color:"var(--text-secondary)",fontSize:"0.9rem",marginBottom:24}}>Come back later for due cards.</p></>:<><div style={{fontSize:"2.5rem",marginBottom:12}}>✅</div><h2 style={S.doneT}>No cards due</h2><p style={{color:"var(--text-secondary)",fontSize:"0.9rem",marginBottom:24}}>All caught up!</p></>}<div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}><button onClick={reset} style={{...S.bs,color:topic.color,borderColor:topic.color,flex:"none",padding:"12px 24px"}}>🔄 Reset All</button><button onClick={onBack} style={{...S.bp,background:topic.color,flex:"none",padding:"12px 24px"}}>🏠 Home</button></div></div>:cc?<><div style={S.pTrack}><div style={{...S.pFill,width:`${((ci+1)/due.length)*100}%`,background:topic.color}}/></div><div style={{textAlign:"center",color:"var(--text-secondary)",fontSize:"0.85rem",marginBottom:16}}>Card {ci+1} of {due.length}</div><div onClick={()=>setFlip(!flip)} style={{...S.fc,borderColor:flip?topic.color:"var(--border)"}}>{!flip?<div style={S.fcIn}><div style={S.fcLbl}>Question</div><p style={S.fcTxt}>{cc.front}</p><div style={S.fcHint}>Tap to flip</div></div>:<div style={S.fcIn}><div style={{...S.fcLbl,color:topic.color}}>Answer</div><p style={S.fcTxt}>{cc.back.split("\n").map((l,i)=><span key={i}>{l}{i<cc.back.split("\n").length-1&&<br/>}</span>)}</p><div style={S.fcHint}>Tap to flip back</div></div>}</div><div style={S.rRow}><button onClick={e=>{e.stopPropagation();rate(false);}} style={S.rMiss}>✕ Needs Work</button><button onClick={e=>{e.stopPropagation();rate(true);}} style={{...S.rGot,background:topic.color}}>✓ Got It</button></div></>:null}</div>;}
+
+function QuizView({state,setState,onFinish,onBack}){const{topic,questions:qs,current:ci,answers:ans,showExplanation:se}=state;const q=qs[ci],sel=ans[ci],ha=sel!==undefined,ok=ha&&sel===q.answer,prog=((ci+1)/qs.length)*100;const pick=i=>{if(ha)return;const a=[...ans];a[ci]=i;setState({...state,answers:a,showExplanation:true});};const next=()=>{if(ci+1>=qs.length)onFinish();else setState({...state,current:ci+1,showExplanation:false});};return <div style={S.box}><nav style={S.nav}><button onClick={onBack} style={S.back}>✕ Exit</button><span style={S.qCnt}>{ci+1}/{qs.length}</span></nav><div style={S.pTrack}><div style={{...S.pFill,width:`${prog}%`,background:topic.color}}/></div><div style={S.qCard}><p style={S.qTxt}>{q.q}</p><div style={S.opts}>{q.options.map((o,i)=>{let st={...S.opt};if(ha){if(i===q.answer)st={...st,...S.optOk};else if(i===sel&&!ok)st={...st,...S.optNo};else st={...st,opacity:0.4};}return <button key={i} onClick={()=>pick(i)} style={st} disabled={ha}><span style={S.optL}>{String.fromCharCode(65+i)}</span><span style={S.optT}>{o}</span>{ha&&i===q.answer&&<span style={S.chk}>✓</span>}{ha&&i===sel&&!ok&&i!==q.answer&&<span style={S.cross}>✕</span>}</button>;})}</div>{se&&<div style={{...S.expBox,borderColor:ok?"#4CAF50":"#E53935",background:ok?"var(--exp-ok-bg)":"var(--exp-no-bg)"}}><div style={{fontWeight:700,marginBottom:6,color:ok?"var(--exp-ok-text)":"var(--exp-no-text)",fontSize:"0.95rem"}}>{ok?"✓ Correct!":"✕ Incorrect"}</div><p style={{margin:0,fontSize:"0.9rem",lineHeight:1.6,color:"var(--text)"}}>{q.explanation}</p></div>}{ha&&<button onClick={next} style={{...S.bp,background:topic.color,width:"100%",marginTop:16,padding:14}}>{ci+1>=qs.length?"See Results":"Next Question →"}</button>}</div></div>;}
+
+function ResultsView({state,onRetry,onHome}){const{topic,questions:qs,answers:ans}=state;const cor=ans.filter((a,i)=>a===qs[i].answer).length,pct=Math.round(cor/qs.length*100);const[sr,setSr]=useState(false);let msg="Keep studying 💪";if(pct>=90)msg="Outstanding! 🌟";else if(pct>=70)msg="Great work! 👏";else if(pct>=50)msg="Good effort! 📚";return <div style={S.box}><div style={S.resCard}><h2 style={{...S.resT,color:topic.color}}>{topic.icon} Quiz Complete</h2><div style={S.sCirc}><ProgressRing percent={pct} size={120} stroke={8} color={topic.color}/><div style={S.sOver}><span style={S.sNum}>{pct}%</span></div></div><p style={S.sDetail}>{cor}/{qs.length} correct</p><p style={S.sMsg}>{msg}</p><div style={S.resActs}><button onClick={onRetry} style={{...S.bp,background:topic.color,flex:"none",padding:"12px 24px"}}>🔄 Retry</button><button onClick={onHome} style={{...S.bs,flex:"none",padding:"12px 24px",borderColor:"var(--border)",color:"var(--text)"}}>🏠 Home</button></div><button onClick={()=>setSr(!sr)} style={{...S.revTog,color:topic.color}}>{sr?"Hide Review ▲":"Review Answers ▼"}</button>{sr&&<div style={S.revList}>{qs.map((q,i)=>{const w=ans[i]===q.answer;return <div key={i} style={{...S.revItem,borderLeft:`4px solid ${w?"#4CAF50":"#E53935"}`}}><div style={S.revQ}><span style={{...S.revBadge,background:w?"var(--exp-ok-bg)":"var(--exp-no-bg)",color:w?"var(--exp-ok-text)":"var(--exp-no-text)"}}>{w?"✓":"✕"} Q{i+1}</span><span style={S.revQT}>{q.q}</span></div>{!w&&<div style={S.revA}><div style={{color:"var(--exp-no-text)",fontSize:"0.85rem"}}>Your answer: {q.options[ans[i]]}</div><div style={{color:"var(--exp-ok-text)",fontSize:"0.85rem",fontWeight:600}}>Correct: {q.options[q.answer]}</div></div>}<p style={S.revE}>{q.explanation}</p></div>;})}</div>}</div></div>;}
+
+function App(){const[theme,setTheme]=useState(()=>{try{return localStorage.getItem("theme_lq1")||"light";}catch{return"light";}});const[view,setView]=useState("home");const[topic,setTopic]=useState(null);const[qs,setQs]=useState(null);useEffect(()=>{document.documentElement.setAttribute("data-theme",theme);try{localStorage.setItem("theme_lq1",theme);}catch{}},[theme]);const goHome=()=>{setView("home");setTopic(null);setQs(null);};const startQuiz=t=>{const sh=shuffle(t.questions).map(q=>{const oa=q.options[q.answer],so=shuffle(q.options);return{...q,options:so,answer:so.indexOf(oa)};});setQs({topic:t,questions:sh,current:0,answers:[],showExplanation:false});setView("quiz");};return <div style={S.app}><button style={S.themeBtn} onClick={()=>setTheme(theme==="light"?"dark":"light")}>{theme==="light"?"🌙":"☀️"}</button>{view==="home"&&<HomeView topics={TOPICS} onStudy={t=>{setTopic(t);setView("study");}} onFlash={t=>{setTopic(t);setView("flash");}} onQuiz={startQuiz}/>}{view==="study"&&topic&&<StudyView topic={topic} onBack={goHome} onQuiz={()=>startQuiz(topic)}/>}{view==="flash"&&topic&&<FlashView topic={topic} onBack={goHome}/>}{view==="quiz"&&qs&&<QuizView state={qs} setState={setQs} onFinish={()=>setView("results")} onBack={goHome}/>}{view==="results"&&qs&&<ResultsView state={qs} onRetry={()=>startQuiz(qs.topic)} onHome={goHome}/>}</div>;}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>
